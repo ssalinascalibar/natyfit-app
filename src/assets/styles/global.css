@@ -1,0 +1,18 @@
+:root {
+  --color-primary: #a3e635;
+  --color-background: #111714;
+  --color-surface: #222e27;
+  --color-border: #34443c;
+  --color-text: #ffffff;
+  --color-text-secondary: #a3b5a9;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-background);
+  color: var(--color-text);
+}
