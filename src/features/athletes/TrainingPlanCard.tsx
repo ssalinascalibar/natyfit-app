@@ -1,6 +1,15 @@
-import { Card, Button } from 'react-bootstrap'
+import { Card, Button as BootstrapButton } from 'react-bootstrap'
+import type { ButtonProps } from 'react-bootstrap'
+import type { BsPrefixRefForwardingComponent } from 'react-bootstrap/esm/helpers'
+import { Link } from 'react-router'
 import type { TrainingPlan } from '../training-plans/models/training-plan'
 import './TrainingPlanCard.css'
+
+// The installed Button types restrict "as" to HTML tags.
+const Button = BootstrapButton as BsPrefixRefForwardingComponent<
+  'button',
+  Omit<ButtonProps, 'as'>
+>
 
 interface TrainingPlanCardProps {
   plan: TrainingPlan
@@ -21,7 +30,11 @@ const TrainingPlanCard = ({ plan }: TrainingPlanCardProps) => {
           {plan.days.length} {plan.days.length === 1 ? 'día' : 'días'} por semana
         </p>
         <p className="training-plan-card-detail">Entrenadora: Naty</p>
-        <Button className="training-plan-card-button" disabled>
+        <Button
+          as={Link}
+          to={`/training-plans/${plan.id}`}
+          className="training-plan-card-button"
+        >
           Ver planificación
         </Button>
       </Card.Body>
