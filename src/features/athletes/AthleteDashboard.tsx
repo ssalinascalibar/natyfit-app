@@ -10,11 +10,15 @@ const AthleteDashboard = () => {
   const athlete = athletes[0];
   const trainingPlans = trainingPlansData as TrainingPlan[];
 
-  console.log('Training plans:', trainingPlans);
-
   if (!athlete) {
   return <p>No se encontró al deportista.</p>;
   }
+
+  const activePlan = trainingPlans.find(
+    plan => plan.athleteId === athlete.id && plan.status === 'active'
+  );
+
+  console.log('Active plan:', activePlan);
 
   return (
     <section className="athlete-dashboard">
