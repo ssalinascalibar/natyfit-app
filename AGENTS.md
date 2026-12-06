@@ -70,7 +70,11 @@ No crear capas, adaptadores, interfaces o abstracciones innecesarias.
 - Mantener los componentes pequeños y legibles.
 - Separar la lógica de negocio de la presentación cuando sea necesario.
 - Evitar comentarios redundantes.
-- Utilizar HTML semántico.
+- Utilizar etiquetas semánticas de HTML5 según su propósito: header, nav, main, section, article, aside y footer.
+- Evitar el uso innecesario de div cuando exista una etiqueta semántica apropiada.
+- Mantener una jerarquía lógica de encabezados (h1 a h6).
+- Priorizar la accesibilidad mediante elementos HTML nativos.
+- Utilizar la propiedad `as` de React Bootstrap cuando corresponda para conservar la semántica HTML.
 
 ## 5. TypeScript
 
