@@ -35,6 +35,7 @@ La primera versión estará orientada a una única entrenadora y sus deportistas
 - CSS
 - JSON
 - Context API (previsto)
+- React Router
 
 ## Arquitectura
 
