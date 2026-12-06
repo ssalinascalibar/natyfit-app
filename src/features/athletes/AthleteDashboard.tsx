@@ -1,3 +1,4 @@
+import TrainingPlanCard from './TrainingPlanCard'
 import './AthleteDashboard.css'
 
 const AthleteDashboard = () => {
@@ -10,6 +11,7 @@ const AthleteDashboard = () => {
         Bienvenido a tu espacio de entrenamiento
       </p>
       <h2 className="athlete-dashboard-title">Mi entrenamiento</h2>
+      <TrainingPlanCard />
     </section>
   )
 }
