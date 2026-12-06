@@ -1,3 +1,4 @@
+import { Container } from 'react-bootstrap'
 import Header from './shared/components/header/Header'
 import Footer from './shared/components/footer/Footer'
 import AthleteDashboard from './features/athletes/AthleteDashboard'
@@ -7,9 +8,9 @@ const App = () => {
   return (
     <>
       <Header />
-      <main>
+      <Container as="main">
         <AthleteDashboard />
-      </main>
+      </Container>
       <Footer />
     </>
   )
