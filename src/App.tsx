@@ -1,4 +1,5 @@
 import { Container } from 'react-bootstrap'
+import { Routes, Route } from 'react-router'
 import Header from './shared/components/header/Header'
 import Footer from './shared/components/footer/Footer'
 import AthleteDashboard from './features/athletes/AthleteDashboard'
@@ -9,7 +10,9 @@ const App = () => {
     <>
       <Header />
       <Container as="main">
-        <AthleteDashboard />
+        <Routes>
+          <Route path="/" element={<AthleteDashboard />} />
+        </Routes>
       </Container>
       <Footer />
     </>
