@@ -1,11 +1,20 @@
-import TrainingPlanCard from './TrainingPlanCard'
-import './AthleteDashboard.css'
+import TrainingPlanCard from './TrainingPlanCard';
+import athletesData from '../../data/athletes.json';
+import type { Athlete } from './models/athlete';
+import './AthleteDashboard.css';
 
 const AthleteDashboard = () => {
+  const athletes: Athlete[] = athletesData;
+  const athlete = athletes[0];
+
+  if (!athlete) {
+  return <p>No se encontró al deportista.</p>;
+  }
+
   return (
     <section className="athlete-dashboard">
       <h1 className="athlete-dashboard-greeting">
-        Hola, <span className="athlete-dashboard-name">Sebastián</span>
+        Hola, <span className="athlete-dashboard-name">{athlete.firstName}</span>
       </h1>
       <p className="athlete-dashboard-welcome">
         Bienvenido a tu espacio de entrenamiento
