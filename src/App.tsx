@@ -1,10 +1,14 @@
+import Header from './shared/components/header/Header'
 import './App.css'
 
 const App = () => {
   return (
-    <main>
-      <h1>NatyFit App</h1>
-    </main>
+    <>
+      <Header />
+      <main>
+        <h1>NatyFit App</h1>
+      </main>
+    </>
   )
 }
 

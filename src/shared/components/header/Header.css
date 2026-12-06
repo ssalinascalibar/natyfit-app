@@ -1,0 +1,16 @@
+.app-header {
+  padding: 1rem 0;
+  background-color: var(--color-surface);
+}
+
+.app-header-brand {
+  margin: 0;
+  color: var(--color-text);
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.app-header-brand-primary {
+  color: var(--color-primary);
+}
