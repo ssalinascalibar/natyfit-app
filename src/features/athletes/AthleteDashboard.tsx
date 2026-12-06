@@ -11,7 +11,7 @@ const AthleteDashboard = () => {
   const trainingPlans = trainingPlansData as TrainingPlan[];
 
   if (!athlete) {
-  return <p>No se encontró al deportista.</p>;
+    return <p>No se encontró al deportista.</p>;
   }
 
   const activePlan = trainingPlans.find(
