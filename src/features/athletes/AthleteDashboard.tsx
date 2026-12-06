@@ -1,11 +1,16 @@
 import TrainingPlanCard from './TrainingPlanCard';
 import athletesData from '../../data/athletes.json';
+import trainingPlansData from '../../data/training-plans.json';
 import type { Athlete } from './models/athlete';
+import type { TrainingPlan } from '../training-plans/models/training-plan';
 import './AthleteDashboard.css';
 
 const AthleteDashboard = () => {
   const athletes: Athlete[] = athletesData;
   const athlete = athletes[0];
+  const trainingPlans = trainingPlansData as TrainingPlan[];
+
+  console.log('Training plans:', trainingPlans);
 
   if (!athlete) {
   return <p>No se encontró al deportista.</p>;
