@@ -3,6 +3,26 @@
   color: var(--color-text);
 }
 
+.training-plan-detail-back {
+  display: inline-block;
+  margin-bottom: 1.5rem;
+  color: var(--color-primary);
+  font-weight: 600;
+  text-decoration: none;
+  text-underline-offset: 0.2em;
+}
+
+.training-plan-detail-back:hover,
+.training-plan-detail-back:focus-visible {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+
+.training-plan-detail-back:focus-visible {
+  outline: 0.125rem solid var(--color-primary);
+  outline-offset: 0.25rem;
+}
+
 .training-plan-detail-title {
   margin: 0 0 0.5rem;
   font-size: 2rem;

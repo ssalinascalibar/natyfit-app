@@ -1,5 +1,5 @@
 import { Card, Col, Row } from 'react-bootstrap';
-import { useParams } from 'react-router';
+import { Link, useParams } from 'react-router';
 import trainingPlansData from '../../data/training-plans.json';
 import type { TrainingPlan } from './models/training-plan';
 import './TrainingPlanDetail.css';
@@ -10,11 +10,21 @@ const TrainingPlanDetail = () => {
   const plan = trainingPlans.find(plan => plan.id === planId);
 
   if (!plan) {
-    return <p>No se encontró la planificación</p>;
+    return (
+      <section className="training-plan-detail">
+        <Link to="/" className="training-plan-detail-back">
+          ← Volver a mi entrenamiento
+        </Link>
+        <p>No se encontró la planificación</p>
+      </section>
+    );
   }
 
   return (
     <section className="training-plan-detail">
+      <Link to="/" className="training-plan-detail-back">
+        ← Volver a mi entrenamiento
+      </Link>
       <h1 className="training-plan-detail-title">{plan.name}</h1>
       <p className="training-plan-detail-description">
         {plan.description}
