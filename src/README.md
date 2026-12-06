@@ -31,7 +31,7 @@ La primera versión estará orientada a una única entrenadora y sus deportistas
 - React
 - Vite
 - TypeScript
-- React Bootstrap (pendiente de instalación)
+- React Bootstrap
 - CSS
 - JSON
 - Context API (previsto)
