@@ -1,0 +1,12 @@
+[
+  {
+    "id": "1",
+    "trainerId": "1",
+    "firstName": "Sebastián",
+    "lastName": "Salinas",
+    "email": "sebastian@example.com",
+    "role": "athlete",
+    "isActive": true,
+    "createdAt": "2026-12-06"
+  }
+]
