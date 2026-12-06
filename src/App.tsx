@@ -1,5 +1,6 @@
 import Header from './shared/components/header/Header'
 import Footer from './shared/components/footer/Footer'
+import AthleteDashboard from './features/athletes/AthleteDashboard'
 import './App.css'
 
 const App = () => {
@@ -7,7 +8,7 @@ const App = () => {
     <>
       <Header />
       <main>
-        <h1>NatyFit App</h1>
+        <AthleteDashboard />
       </main>
       <Footer />
     </>
