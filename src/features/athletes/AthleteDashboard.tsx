@@ -18,8 +18,6 @@ const AthleteDashboard = () => {
     plan => plan.athleteId === athlete.id && plan.status === 'active'
   );
 
-  console.log('Active plan:', activePlan);
-
   return (
     <section className="athlete-dashboard">
       <h1 className="athlete-dashboard-greeting">
@@ -29,7 +27,11 @@ const AthleteDashboard = () => {
         Bienvenido a tu espacio de entrenamiento
       </p>
       <h2 className="athlete-dashboard-title">Mi entrenamiento</h2>
-      <TrainingPlanCard />
+      {activePlan ? (
+        <TrainingPlanCard plan={activePlan} />
+      ) : (
+        <p>No tienes una planificación activa</p>
+      )}
     </section>
   )
 }
