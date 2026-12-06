@@ -1,3 +1,4 @@
+import { Card, Col, Row } from 'react-bootstrap';
 import { useParams } from 'react-router';
 import trainingPlansData from '../../data/training-plans.json';
 import type { TrainingPlan } from './models/training-plan';
@@ -18,6 +19,30 @@ const TrainingPlanDetail = () => {
       <p className="training-plan-detail-description">
         {plan.description}
       </p>
+      <h2 className="training-plan-detail-days-title">Días de entrenamiento</h2>
+      {plan.days.length > 0 ? (
+        <Row xs={1} md={2} className="g-3">
+          {plan.days.map((day, index) => (
+            <Col key={day.id}>
+              <Card as="article" className="training-plan-detail-day">
+                <Card.Body className="training-plan-detail-day-body">
+                  <p className="training-plan-detail-day-number">Día {index + 1}</p>
+                  <Card.Title as="h3" className="training-plan-detail-day-name">
+                    {day.name}
+                  </Card.Title>
+                  <p className="training-plan-detail-day-count">
+                    {day.exercises.length} {day.exercises.length === 1 ? 'ejercicio' : 'ejercicios'}
+                  </p>
+                </Card.Body>
+              </Card>
+            </Col>
+          ))}
+        </Row>
+      ) : (
+        <p className="training-plan-detail-empty">
+          Esta planificación aún no tiene días de entrenamiento.
+        </p>
+      )}
     </section>
   );
 };

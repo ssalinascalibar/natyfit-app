@@ -13,3 +13,42 @@
   margin: 0 0 2rem;
   color: var(--color-text-secondary);
 }
+
+.training-plan-detail-days-title {
+  margin: 0 0 1rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.training-plan-detail-day {
+  height: 100%;
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  border: 0.0625rem solid var(--color-border);
+  border-radius: 0.75rem;
+}
+
+.training-plan-detail-day-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.25rem;
+}
+
+.training-plan-detail-day-number {
+  margin: 0;
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.training-plan-detail-day-name {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.training-plan-detail-day-count,
+.training-plan-detail-empty {
+  margin: 0;
+  color: var(--color-text-secondary);
+}
