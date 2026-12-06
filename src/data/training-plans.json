@@ -1,0 +1,54 @@
+[
+  {
+    "id": "1",
+    "trainerId": "1",
+    "athleteId": "1",
+    "name": "Entrenamiento funcional",
+    "description": "Planificación de fuerza y acondicionamiento físico.",
+    "status": "active",
+    "days": [
+      {
+        "id": "1",
+        "name": "Tren inferior",
+        "exercises": [
+          {
+            "exerciseId": "1",
+            "sets": 3,
+            "reps": 12,
+            "weight": 20,
+            "restSeconds": 60
+          },
+          {
+            "exerciseId": "2",
+            "sets": 3,
+            "reps": 10,
+            "weight": 15,
+            "restSeconds": 90
+          }
+        ]
+      },
+      {
+        "id": "2",
+        "name": "Tren superior",
+        "exercises": [
+          {
+            "exerciseId": "3",
+            "sets": 4,
+            "reps": 8,
+            "weight": 10,
+            "restSeconds": 90
+          },
+          {
+            "exerciseId": "4",
+            "sets": 3,
+            "reps": 12,
+            "weight": null,
+            "restSeconds": 60
+          }
+        ]
+      }
+    ],
+    "createdAt": "2026-12-06",
+    "updatedAt": "2026-12-06"
+  }
+]
