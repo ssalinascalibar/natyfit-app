@@ -72,3 +72,38 @@
   margin: 0;
   color: var(--color-text-secondary);
 }
+
+.training-plan-detail-exercises {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.training-plan-detail-exercise {
+  padding-top: 1rem;
+  border-top: 0.0625rem solid var(--color-border);
+}
+
+.training-plan-detail-exercise-name {
+  margin: 0 0 0.75rem;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.training-plan-detail-exercise-data {
+  margin-bottom: 0;
+}
+
+.training-plan-detail-exercise-data dt {
+  color: var(--color-text-secondary);
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+.training-plan-detail-exercise-data dd {
+  margin: 0;
+  font-weight: 600;
+}

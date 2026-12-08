@@ -43,6 +43,39 @@ const TrainingPlanDetail = () => {
                   <p className="training-plan-detail-day-count">
                     {day.exercises.length} {day.exercises.length === 1 ? 'ejercicio' : 'ejercicios'}
                   </p>
+                  {day.exercises.length > 0 ? (
+                    <ul className="training-plan-detail-exercises">
+                      {day.exercises.map(exercise => (
+                        <li key={exercise.exerciseId} className="training-plan-detail-exercise">
+                          <h4 className="training-plan-detail-exercise-name">
+                            Ejercicio {exercise.exerciseId}
+                          </h4>
+                          <Row as="dl" xs={2} xl={4} className="g-2 training-plan-detail-exercise-data">
+                            <Col>
+                              <dt>Series</dt>
+                              <dd>{exercise.sets}</dd>
+                            </Col>
+                            <Col>
+                              <dt>Repeticiones</dt>
+                              <dd>{exercise.reps}</dd>
+                            </Col>
+                            <Col>
+                              <dt>Peso</dt>
+                              <dd>{exercise.weight === null ? '-' : `${exercise.weight} kg`}</dd>
+                            </Col>
+                            <Col>
+                              <dt>Descanso</dt>
+                              <dd>{exercise.restSeconds} segundos</dd>
+                            </Col>
+                          </Row>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <p className="training-plan-detail-empty">
+                      Este día aún no tiene ejercicios.
+                    </p>
+                  )}
                 </Card.Body>
               </Card>
             </Col>
