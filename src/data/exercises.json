@@ -1,0 +1,230 @@
+[
+  {
+    "id": "1",
+    "name": "Sentadilla con barra olímpica",
+    "muscleGroup": "Piernas",
+    "isActive": true
+  },
+  {
+    "id": "2",
+    "name": "Leg curl",
+    "muscleGroup": "Piernas",
+    "isActive": true
+  },
+  {
+    "id": "3",
+    "name": "Press banca plano",
+    "muscleGroup": "Pectorales",
+    "isActive": true
+  },
+  {
+    "id": "4",
+    "name": "Push ups",
+    "muscleGroup": "Pectorales",
+    "isActive": true
+  },
+  {
+    "id": "5",
+    "name": "Jumping jacks",
+    "muscleGroup": "Cardiovascular",
+    "isActive": true
+  },
+  {
+    "id": "6",
+    "name": "Sentadilla con peso corporal",
+    "muscleGroup": "Piernas",
+    "isActive": true
+  },
+  {
+    "id": "7",
+    "name": "Círculos de brazos",
+    "muscleGroup": "Movilidad",
+    "isActive": true
+  },
+  {
+    "id": "8",
+    "name": "Peso muerto",
+    "muscleGroup": "Cadena posterior",
+    "isActive": true
+  },
+  {
+    "id": "9",
+    "name": "Puente de glúteos",
+    "muscleGroup": "Glúteos",
+    "isActive": true
+  },
+  {
+    "id": "10",
+    "name": "Curl de bíceps",
+    "muscleGroup": "Bíceps",
+    "isActive": true
+  },
+  {
+    "id": "11",
+    "name": "Apertura en polea",
+    "muscleGroup": "Pectorales",
+    "isActive": true
+  },
+  {
+    "id": "12",
+    "name": "Fondos con carga",
+    "muscleGroup": "Pectorales",
+    "isActive": true
+  },
+  {
+    "id": "13",
+    "name": "Pectoral fly",
+    "muscleGroup": "Pectorales",
+    "isActive": true
+  },
+  {
+    "id": "14",
+    "name": "Lat pull",
+    "muscleGroup": "Espalda",
+    "isActive": true
+  },
+  {
+    "id": "15",
+    "name": "Lat pull unilateral",
+    "muscleGroup": "Espalda",
+    "isActive": true
+  },
+  {
+    "id": "16",
+    "name": "Remo",
+    "muscleGroup": "Espalda",
+    "isActive": true
+  },
+  {
+    "id": "17",
+    "name": "Bíceps 21",
+    "muscleGroup": "Bíceps",
+    "isActive": true
+  },
+  {
+    "id": "18",
+    "name": "Curl sentado con barra Z",
+    "muscleGroup": "Bíceps",
+    "isActive": true
+  },
+  {
+    "id": "19",
+    "name": "Curl martillo",
+    "muscleGroup": "Bíceps",
+    "isActive": true
+  },
+  {
+    "id": "20",
+    "name": "Tríceps en máquina",
+    "muscleGroup": "Tríceps",
+    "isActive": true
+  },
+  {
+    "id": "21",
+    "name": "Patada de tríceps con mancuerna",
+    "muscleGroup": "Tríceps",
+    "isActive": true
+  },
+  {
+    "id": "22",
+    "name": "Rompecráneo",
+    "muscleGroup": "Tríceps",
+    "isActive": true
+  },
+  {
+    "id": "23",
+    "name": "Tríceps con cuerda alta",
+    "muscleGroup": "Tríceps",
+    "isActive": true
+  },
+  {
+    "id": "24",
+    "name": "Elevación frontal con disco",
+    "muscleGroup": "Hombros",
+    "isActive": true
+  },
+  {
+    "id": "25",
+    "name": "Elevaciones laterales con mancuernas",
+    "muscleGroup": "Hombros",
+    "isActive": true
+  },
+  {
+    "id": "26",
+    "name": "Leg extension",
+    "muscleGroup": "Piernas",
+    "isActive": true
+  },
+  {
+    "id": "27",
+    "name": "Estocada en banco romano",
+    "muscleGroup": "Piernas",
+    "isActive": true
+  },
+  {
+    "id": "28",
+    "name": "Zancadas",
+    "muscleGroup": "Piernas",
+    "isActive": true
+  },
+  {
+    "id": "29",
+    "name": "Hack squat",
+    "muscleGroup": "Piernas",
+    "isActive": true
+  },
+  {
+    "id": "30",
+    "name": "Sentadilla estática",
+    "muscleGroup": "Piernas",
+    "isActive": true
+  },
+  {
+    "id": "31",
+    "name": "Hip thrust",
+    "muscleGroup": "Glúteos",
+    "isActive": true
+  },
+  {
+    "id": "32",
+    "name": "Sóleo",
+    "muscleGroup": "Piernas",
+    "isActive": true
+  },
+  {
+    "id": "33",
+    "name": "Aductores",
+    "muscleGroup": "Piernas",
+    "isActive": true
+  },
+  {
+    "id": "34",
+    "name": "Abductores",
+    "muscleGroup": "Piernas",
+    "isActive": true
+  },
+  {
+    "id": "35",
+    "name": "Prensa de piernas",
+    "muscleGroup": "Piernas",
+    "isActive": true
+  },
+  {
+    "id": "36",
+    "name": "Elevación de rodillas",
+    "muscleGroup": "Zona media",
+    "isActive": true
+  },
+  {
+    "id": "37",
+    "name": "Swing",
+    "muscleGroup": "Funcional",
+    "isActive": true
+  },
+  {
+    "id": "38",
+    "name": "Thrusters",
+    "muscleGroup": "Funcional",
+    "isActive": true
+  }
+]
