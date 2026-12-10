@@ -32,74 +32,109 @@ const TrainingPlanDetail = () => {
       <h2 className="training-plan-detail-days-title">Días de entrenamiento</h2>
       {plan.days.length > 0 ? (
         <Row xs={1} md={2} className="g-3">
-          {plan.days.map((day, index) => (
-            <Col key={day.id}>
-              <Card as="article" className="training-plan-detail-day">
-                <Card.Body className="training-plan-detail-day-body">
-                  <p className="training-plan-detail-day-number">Día {index + 1}</p>
-                  <Card.Title as="h3" className="training-plan-detail-day-name">
-                    {day.name}
-                  </Card.Title>
-                  <p className="training-plan-detail-day-count">
-                    {day.exercises.length} {day.exercises.length === 1 ? 'ejercicio' : 'ejercicios'}
-                  </p>
-                  {day.exercises.length > 0 ? (
-                    <ul className="training-plan-detail-exercises">
-                      {day.exercises.map(exercise => (
-                        <li key={exercise.id} className="training-plan-detail-exercise">
-                          <h4 className="training-plan-detail-exercise-name">
-                            Ejercicio {exercise.exerciseId}
-                          </h4>
-                          <Row as="dl" xs={2} xl={4} className="g-2 training-plan-detail-exercise-data">
-                            {exercise.sets !== undefined && exercise.sets !== null && (
-                              <Col>
-                                <dt>Series</dt>
-                                <dd>{exercise.sets}</dd>
-                              </Col>
-                            )}
-                            {exercise.reps !== undefined && exercise.reps !== null && (
-                              <Col>
-                                <dt>Repeticiones</dt>
-                                <dd>{exercise.reps}</dd>
-                              </Col>
-                            )}
-                            {exercise.weight !== undefined && exercise.weight !== null && (
-                              <Col>
-                                <dt>Peso</dt>
-                                <dd>{exercise.weight} kg</dd>
-                              </Col>
-                            )}
-                            {exercise.durationSeconds !== undefined && exercise.durationSeconds !== null && (
-                              <Col>
-                                <dt>Duración</dt>
-                                <dd>{exercise.durationSeconds} segundos</dd>
-                              </Col>
-                            )}
-                            {exercise.restSeconds !== undefined && exercise.restSeconds !== null && (
-                              <Col>
-                                <dt>Descanso</dt>
-                                <dd>{exercise.restSeconds} segundos</dd>
-                              </Col>
-                            )}
-                            {exercise.notes?.trim() && (
-                              <Col xs={12}>
-                                <dt>Notas</dt>
-                                <dd>{exercise.notes}</dd>
-                              </Col>
-                            )}
-                          </Row>
-                        </li>
-                      ))}
-                    </ul>
-                  ) : (
-                    <p className="training-plan-detail-empty">
-                      Este día aún no tiene ejercicios.
+          {plan.days.map((day, index) => {
+            const exerciseCount = day.blocks.reduce(
+              (total, block) => total + block.exercises.length,
+              0,
+            );
+
+            return (
+              <Col key={day.id}>
+                <Card as="article" className="training-plan-detail-day">
+                  <Card.Body className="training-plan-detail-day-body">
+                    <p className="training-plan-detail-day-number">Día {index + 1}</p>
+                    <Card.Title as="h3" className="training-plan-detail-day-name">
+                      {day.name}
+                    </Card.Title>
+                    <p className="training-plan-detail-day-count">
+                      {day.blocks.length} {day.blocks.length === 1 ? 'bloque' : 'bloques'}
+                      {' · '}
+                      {exerciseCount} {exerciseCount === 1 ? 'ejercicio' : 'ejercicios'}
                     </p>
-                  )}
-                </Card.Body>
-              </Card>
-            </Col>
-          ))}
+                    {day.blocks.length > 0 ? (
+                      day.blocks.map(block => (
+                        <section key={block.id} className="training-plan-detail-block">
+                          <h4 className="training-plan-detail-block-name">{block.name}</h4>
+                          {block.instructions?.trim() && (
+                            <p className="training-plan-detail-block-description">
+                              {block.instructions}
+                            </p>
+                          )}
+                          {block.rounds !== undefined && block.rounds !== null && (
+                            <p className="training-plan-detail-block-description">
+                              {block.rounds} {block.rounds === 1 ? 'ronda' : 'rondas'}
+                            </p>
+                          )}
+                          {block.durationSeconds !== undefined && block.durationSeconds !== null && (
+                            <p className="training-plan-detail-block-description">
+                              Duración: {block.durationSeconds} {block.durationSeconds === 1 ? 'segundo' : 'segundos'}
+                            </p>
+                          )}
+                          {block.exercises.length > 0 ? (
+                            <ul className="training-plan-detail-exercises">
+                              {block.exercises.map(exercise => (
+                                <li key={exercise.id} className="training-plan-detail-exercise">
+                                  <h5 className="training-plan-detail-exercise-name">
+                                    Ejercicio {exercise.exerciseId}
+                                  </h5>
+                                  <Row as="dl" xs={2} xl={4} className="g-2 training-plan-detail-exercise-data">
+                                    {exercise.sets !== undefined && exercise.sets !== null && (
+                                      <Col>
+                                        <dt>Series</dt>
+                                        <dd>{exercise.sets}</dd>
+                                      </Col>
+                                    )}
+                                    {exercise.reps !== undefined && exercise.reps !== null && (
+                                      <Col>
+                                        <dt>Repeticiones</dt>
+                                        <dd>{exercise.reps}</dd>
+                                      </Col>
+                                    )}
+                                    {exercise.weight !== undefined && exercise.weight !== null && (
+                                      <Col>
+                                        <dt>Peso</dt>
+                                        <dd>{exercise.weight} kg</dd>
+                                      </Col>
+                                    )}
+                                    {exercise.durationSeconds !== undefined && exercise.durationSeconds !== null && (
+                                      <Col>
+                                        <dt>Duración</dt>
+                                        <dd>{exercise.durationSeconds} segundos</dd>
+                                      </Col>
+                                    )}
+                                    {exercise.restSeconds !== undefined && exercise.restSeconds !== null && (
+                                      <Col>
+                                        <dt>Descanso</dt>
+                                        <dd>{exercise.restSeconds} segundos</dd>
+                                      </Col>
+                                    )}
+                                    {exercise.notes?.trim() && (
+                                      <Col xs={12}>
+                                        <dt>Notas</dt>
+                                        <dd>{exercise.notes}</dd>
+                                      </Col>
+                                    )}
+                                  </Row>
+                                </li>
+                              ))}
+                            </ul>
+                          ) : (
+                            <p className="training-plan-detail-empty">
+                              Este bloque aún no tiene ejercicios.
+                            </p>
+                          )}
+                        </section>
+                      ))
+                    ) : (
+                      <p className="training-plan-detail-empty">
+                        Este día aún no tiene bloques.
+                      </p>
+                    )}
+                  </Card.Body>
+                </Card>
+              </Col>
+            );
+          })}
         </Row>
       ) : (
         <p className="training-plan-detail-empty">

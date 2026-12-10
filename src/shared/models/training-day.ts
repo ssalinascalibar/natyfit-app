@@ -1,7 +1,7 @@
-import type { TrainingExercise } from './training-exercise';
+import type { TrainingBlock } from './training-block';
 
 export interface TrainingDay {
   id: string;
   name: string;
-  exercises: TrainingExercise[];
+  blocks: TrainingBlock[];
 }
