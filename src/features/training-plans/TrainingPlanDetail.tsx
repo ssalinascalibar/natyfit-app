@@ -90,6 +90,22 @@ const TrainingPlanDetail = () => {
                                         Grupo muscular: {exerciseDetails.muscleGroup}
                                       </p>
                                     )}
+                                    <figure className="training-plan-detail-exercise-video">
+                                      <svg
+                                        className="training-plan-detail-exercise-video-icon"
+                                        viewBox="0 0 24 24"
+                                        aria-hidden="true"
+                                        focusable="false"
+                                      >
+                                        <path d="M8 5v14l11-7z" />
+                                      </svg>
+                                      <figcaption className="training-plan-detail-exercise-video-caption">
+                                        Video explicativo
+                                        <span className="training-plan-detail-exercise-video-status">
+                                          Próximamente
+                                        </span>
+                                      </figcaption>
+                                    </figure>
                                     <Row as="dl" xs={2} xl={4} className="g-2 training-plan-detail-exercise-data">
                                       {exercise.sets !== undefined && exercise.sets !== null && (
                                         <Col>
