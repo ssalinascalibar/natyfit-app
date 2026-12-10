@@ -1,11 +1,14 @@
 import { Card, Col, Row } from 'react-bootstrap';
 import { Link, useParams } from 'react-router';
+import exercisesData from '../../data/exercises.json';
 import trainingPlansData from '../../data/training-plans.json';
+import type { Exercise } from '../exercises/models/exercise';
 import type { TrainingPlan } from './models/training-plan';
 import './TrainingPlanDetail.css';
 
 const TrainingPlanDetail = () => {
   const { planId } = useParams();
+  const exercises: Exercise[] = exercisesData;
   const trainingPlans = trainingPlansData as TrainingPlan[];
   const plan = trainingPlans.find(plan => plan.id === planId);
 
@@ -72,51 +75,57 @@ const TrainingPlanDetail = () => {
                           )}
                           {block.exercises.length > 0 ? (
                             <ul className="training-plan-detail-exercises">
-                              {block.exercises.map(exercise => (
-                                <li key={exercise.id} className="training-plan-detail-exercise">
-                                  <h5 className="training-plan-detail-exercise-name">
-                                    Ejercicio {exercise.exerciseId}
-                                  </h5>
-                                  <Row as="dl" xs={2} xl={4} className="g-2 training-plan-detail-exercise-data">
-                                    {exercise.sets !== undefined && exercise.sets !== null && (
-                                      <Col>
-                                        <dt>Series</dt>
-                                        <dd>{exercise.sets}</dd>
-                                      </Col>
-                                    )}
-                                    {exercise.reps !== undefined && exercise.reps !== null && (
-                                      <Col>
-                                        <dt>Repeticiones</dt>
-                                        <dd>{exercise.reps}</dd>
-                                      </Col>
-                                    )}
-                                    {exercise.weight !== undefined && exercise.weight !== null && (
-                                      <Col>
-                                        <dt>Peso</dt>
-                                        <dd>{exercise.weight} kg</dd>
-                                      </Col>
-                                    )}
-                                    {exercise.durationSeconds !== undefined && exercise.durationSeconds !== null && (
-                                      <Col>
-                                        <dt>Duración</dt>
-                                        <dd>{exercise.durationSeconds} segundos</dd>
-                                      </Col>
-                                    )}
-                                    {exercise.restSeconds !== undefined && exercise.restSeconds !== null && (
-                                      <Col>
-                                        <dt>Descanso</dt>
-                                        <dd>{exercise.restSeconds} segundos</dd>
-                                      </Col>
-                                    )}
-                                    {exercise.notes?.trim() && (
-                                      <Col xs={12}>
-                                        <dt>Notas</dt>
-                                        <dd>{exercise.notes}</dd>
-                                      </Col>
-                                    )}
-                                  </Row>
-                                </li>
-                              ))}
+                              {block.exercises.map(exercise => {
+                                const exerciseDetails = exercises.find(
+                                  libraryExercise => libraryExercise.id === exercise.exerciseId,
+                                );
+
+                                return (
+                                  <li key={exercise.id} className="training-plan-detail-exercise">
+                                    <h5 className="training-plan-detail-exercise-name">
+                                      {exerciseDetails?.name ?? 'Ejercicio no disponible'}
+                                    </h5>
+                                    <Row as="dl" xs={2} xl={4} className="g-2 training-plan-detail-exercise-data">
+                                      {exercise.sets !== undefined && exercise.sets !== null && (
+                                        <Col>
+                                          <dt>Series</dt>
+                                          <dd>{exercise.sets}</dd>
+                                        </Col>
+                                      )}
+                                      {exercise.reps !== undefined && exercise.reps !== null && (
+                                        <Col>
+                                          <dt>Repeticiones</dt>
+                                          <dd>{exercise.reps}</dd>
+                                        </Col>
+                                      )}
+                                      {exercise.weight !== undefined && exercise.weight !== null && (
+                                        <Col>
+                                          <dt>Peso</dt>
+                                          <dd>{exercise.weight} kg</dd>
+                                        </Col>
+                                      )}
+                                      {exercise.durationSeconds !== undefined && exercise.durationSeconds !== null && (
+                                        <Col>
+                                          <dt>Duración</dt>
+                                          <dd>{exercise.durationSeconds} segundos</dd>
+                                        </Col>
+                                      )}
+                                      {exercise.restSeconds !== undefined && exercise.restSeconds !== null && (
+                                        <Col>
+                                          <dt>Descanso</dt>
+                                          <dd>{exercise.restSeconds} segundos</dd>
+                                        </Col>
+                                      )}
+                                      {exercise.notes?.trim() && (
+                                        <Col xs={12}>
+                                          <dt>Notas</dt>
+                                          <dd>{exercise.notes}</dd>
+                                        </Col>
+                                      )}
+                                    </Row>
+                                  </li>
+                                );
+                              })}
                             </ul>
                           ) : (
                             <p className="training-plan-detail-empty">
