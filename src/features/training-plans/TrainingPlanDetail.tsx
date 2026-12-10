@@ -4,6 +4,7 @@ import exercisesData from '../../data/exercises.json';
 import trainingPlansData from '../../data/training-plans.json';
 import type { Exercise } from '../exercises/models/exercise';
 import type { TrainingPlan } from './models/training-plan';
+import TrainingExerciseCard from './TrainingExerciseCard';
 import './TrainingPlanDetail.css';
 
 const TrainingPlanDetail = () => {
@@ -81,94 +82,11 @@ const TrainingPlanDetail = () => {
                                 );
 
                                 return (
-                                  <li key={exercise.id} className="training-plan-detail-exercise">
-                                    <h5 className="training-plan-detail-exercise-name">
-                                      {exerciseDetails?.name ?? 'Ejercicio no disponible'}
-                                    </h5>
-                                    {exerciseDetails?.muscleGroup?.trim() && (
-                                      <p className="training-plan-detail-exercise-muscle-group">
-                                        Grupo muscular: {exerciseDetails.muscleGroup}
-                                      </p>
-                                    )}
-                                    <figure className="training-plan-detail-exercise-video">
-                                      <svg
-                                        className="training-plan-detail-exercise-video-icon"
-                                        viewBox="0 0 24 24"
-                                        aria-hidden="true"
-                                        focusable="false"
-                                      >
-                                        <path d="M8 5v14l11-7z" />
-                                      </svg>
-                                      <figcaption className="training-plan-detail-exercise-video-caption">
-                                        Video explicativo
-                                        <span className="training-plan-detail-exercise-video-status">
-                                          Próximamente
-                                        </span>
-                                      </figcaption>
-                                    </figure>
-                                    <Row as="dl" xs={2} xl={4} className="g-2 training-plan-detail-exercise-data">
-                                      {exercise.sets !== undefined && exercise.sets !== null && (
-                                        <Col>
-                                          <dt>Series</dt>
-                                          <dd>{exercise.sets}</dd>
-                                        </Col>
-                                      )}
-                                      {exercise.reps !== undefined && exercise.reps !== null && (
-                                        <Col>
-                                          <dt>Repeticiones</dt>
-                                          <dd>{exercise.reps}</dd>
-                                        </Col>
-                                      )}
-                                      {exercise.weight !== undefined && exercise.weight !== null && (
-                                        <Col>
-                                          <dt>Peso</dt>
-                                          <dd>{exercise.weight} kg</dd>
-                                        </Col>
-                                      )}
-                                      {exercise.durationSeconds !== undefined && exercise.durationSeconds !== null && (
-                                        <Col>
-                                          <dt>Duración</dt>
-                                          <dd>{exercise.durationSeconds} segundos</dd>
-                                        </Col>
-                                      )}
-                                      {exercise.restSeconds !== undefined && exercise.restSeconds !== null && (
-                                        <Col>
-                                          <dt>Descanso</dt>
-                                          <dd>{exercise.restSeconds} segundos</dd>
-                                        </Col>
-                                      )}
-                                    </Row>
-                                    {exerciseDetails?.description?.trim() && (
-                                      <section className="training-plan-detail-exercise-section">
-                                        <h6 className="training-plan-detail-exercise-section-title">
-                                          Descripción
-                                        </h6>
-                                        <p className="training-plan-detail-exercise-section-text">
-                                          {exerciseDetails.description}
-                                        </p>
-                                      </section>
-                                    )}
-                                    {exerciseDetails?.instructions?.trim() && (
-                                      <section className="training-plan-detail-exercise-section">
-                                        <h6 className="training-plan-detail-exercise-section-title">
-                                          Instrucciones de ejecución
-                                        </h6>
-                                        <p className="training-plan-detail-exercise-section-text">
-                                          {exerciseDetails.instructions}
-                                        </p>
-                                      </section>
-                                    )}
-                                    {exercise.notes?.trim() && (
-                                      <section className="training-plan-detail-exercise-section">
-                                        <h6 className="training-plan-detail-exercise-section-title">
-                                          Indicaciones de tu entrenadora
-                                        </h6>
-                                        <p className="training-plan-detail-exercise-section-text">
-                                          {exercise.notes}
-                                        </p>
-                                      </section>
-                                    )}
-                                  </li>
+                                  <TrainingExerciseCard
+                                    key={exercise.id}
+                                    exercise={exercise}
+                                    exerciseDetails={exerciseDetails}
+                                  />
                                 );
                               })}
                             </ul>

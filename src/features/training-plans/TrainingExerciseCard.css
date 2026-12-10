@@ -1,0 +1,84 @@
+.training-plan-detail-exercise {
+  padding-top: 1rem;
+  border-top: 0.0625rem solid var(--color-border);
+}
+
+.training-plan-detail-exercise-name {
+  margin: 0 0 0.75rem;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.training-plan-detail-exercise-muscle-group {
+  margin: 0 0 0.75rem;
+  color: var(--color-text-secondary);
+  font-size: 0.875rem;
+}
+
+.training-plan-detail-exercise-video {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  margin: 0 0 1rem;
+  padding: 0.75rem;
+  color: var(--color-text);
+  background-color: var(--color-surface);
+  border: 0.0625rem solid var(--color-border);
+  border-radius: 0.5rem;
+  text-align: center;
+}
+
+.training-plan-detail-exercise-video-icon {
+  width: 2rem;
+  height: 2rem;
+  flex-shrink: 0;
+  color: var(--color-primary);
+  fill: currentColor;
+}
+
+.training-plan-detail-exercise-video-caption {
+  font-weight: 600;
+}
+
+.training-plan-detail-exercise-video-status {
+  display: block;
+  color: var(--color-text-secondary);
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+.training-plan-detail-exercise-data {
+  margin-bottom: 0;
+}
+
+.training-plan-detail-exercise-data dt {
+  color: var(--color-text-secondary);
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+.training-plan-detail-exercise-data dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.training-plan-detail-exercise-section {
+  margin-top: 1rem;
+}
+
+.training-plan-detail-exercise-section-title {
+  margin: 0 0 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.training-plan-detail-exercise-section-text {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: 0.875rem;
+  white-space: pre-line;
+}
