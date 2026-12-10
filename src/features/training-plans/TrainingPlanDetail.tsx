@@ -35,7 +35,7 @@ const TrainingPlanDetail = () => {
       </p>
       <h2 className="training-plan-detail-days-title">Días de entrenamiento</h2>
       {plan.days.length > 0 ? (
-        <Row xs={1} md={2} className="g-3">
+        <Row xs={1} lg={2} className="g-3">
           {plan.days.map((day, index) => (
             <Col key={day.id}>
               <TrainingDayCard

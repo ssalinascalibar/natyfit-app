@@ -41,12 +41,16 @@
   --bs-btn-disabled-bg: var(--color-primary);
   --bs-btn-disabled-border-color: var(--color-primary);
 
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   width: 100%;
+  min-height: 2.75rem;
   margin-top: 0.5rem;
   font-weight: 600;
 }
 
-@media (min-width: 36rem) {
+@media (min-width: 576px) {
   .training-plan-card-button {
     width: auto;
   }
