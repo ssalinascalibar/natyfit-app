@@ -46,27 +46,47 @@ const TrainingPlanDetail = () => {
                   {day.exercises.length > 0 ? (
                     <ul className="training-plan-detail-exercises">
                       {day.exercises.map(exercise => (
-                        <li key={exercise.exerciseId} className="training-plan-detail-exercise">
+                        <li key={exercise.id} className="training-plan-detail-exercise">
                           <h4 className="training-plan-detail-exercise-name">
                             Ejercicio {exercise.exerciseId}
                           </h4>
                           <Row as="dl" xs={2} xl={4} className="g-2 training-plan-detail-exercise-data">
-                            <Col>
-                              <dt>Series</dt>
-                              <dd>{exercise.sets}</dd>
-                            </Col>
-                            <Col>
-                              <dt>Repeticiones</dt>
-                              <dd>{exercise.reps}</dd>
-                            </Col>
-                            <Col>
-                              <dt>Peso</dt>
-                              <dd>{exercise.weight === null ? '-' : `${exercise.weight} kg`}</dd>
-                            </Col>
-                            <Col>
-                              <dt>Descanso</dt>
-                              <dd>{exercise.restSeconds} segundos</dd>
-                            </Col>
+                            {exercise.sets !== undefined && exercise.sets !== null && (
+                              <Col>
+                                <dt>Series</dt>
+                                <dd>{exercise.sets}</dd>
+                              </Col>
+                            )}
+                            {exercise.reps !== undefined && exercise.reps !== null && (
+                              <Col>
+                                <dt>Repeticiones</dt>
+                                <dd>{exercise.reps}</dd>
+                              </Col>
+                            )}
+                            {exercise.weight !== undefined && exercise.weight !== null && (
+                              <Col>
+                                <dt>Peso</dt>
+                                <dd>{exercise.weight} kg</dd>
+                              </Col>
+                            )}
+                            {exercise.durationSeconds !== undefined && exercise.durationSeconds !== null && (
+                              <Col>
+                                <dt>Duración</dt>
+                                <dd>{exercise.durationSeconds} segundos</dd>
+                              </Col>
+                            )}
+                            {exercise.restSeconds !== undefined && exercise.restSeconds !== null && (
+                              <Col>
+                                <dt>Descanso</dt>
+                                <dd>{exercise.restSeconds} segundos</dd>
+                              </Col>
+                            )}
+                            {exercise.notes?.trim() && (
+                              <Col xs={12}>
+                                <dt>Notas</dt>
+                                <dd>{exercise.notes}</dd>
+                              </Col>
+                            )}
                           </Row>
                         </li>
                       ))}

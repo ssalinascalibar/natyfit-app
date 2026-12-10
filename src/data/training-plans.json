@@ -12,6 +12,7 @@
         "name": "Tren inferior",
         "exercises": [
           {
+            "id": "training-exercise-1",
             "exerciseId": "1",
             "sets": 3,
             "reps": 12,
@@ -19,6 +20,7 @@
             "restSeconds": 60
           },
           {
+            "id": "training-exercise-2",
             "exerciseId": "2",
             "sets": 3,
             "reps": 10,
@@ -32,6 +34,7 @@
         "name": "Tren superior",
         "exercises": [
           {
+            "id": "training-exercise-3",
             "exerciseId": "3",
             "sets": 4,
             "reps": 8,
@@ -39,6 +42,7 @@
             "restSeconds": 90
           },
           {
+            "id": "training-exercise-4",
             "exerciseId": "4",
             "sets": 3,
             "reps": 12,
