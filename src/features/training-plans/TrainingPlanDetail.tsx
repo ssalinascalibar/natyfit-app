@@ -1,10 +1,10 @@
-import { Card, Col, Row } from 'react-bootstrap';
+import { Col, Row } from 'react-bootstrap';
 import { Link, useParams } from 'react-router';
 import exercisesData from '../../data/exercises.json';
 import trainingPlansData from '../../data/training-plans.json';
 import type { Exercise } from '../exercises/models/exercise';
 import type { TrainingPlan } from './models/training-plan';
-import TrainingExerciseCard from './TrainingExerciseCard';
+import TrainingDayCard from './TrainingDayCard';
 import './TrainingPlanDetail.css';
 
 const TrainingPlanDetail = () => {
@@ -36,77 +36,15 @@ const TrainingPlanDetail = () => {
       <h2 className="training-plan-detail-days-title">Días de entrenamiento</h2>
       {plan.days.length > 0 ? (
         <Row xs={1} md={2} className="g-3">
-          {plan.days.map((day, index) => {
-            const exerciseCount = day.blocks.reduce(
-              (total, block) => total + block.exercises.length,
-              0,
-            );
-
-            return (
-              <Col key={day.id}>
-                <Card as="article" className="training-plan-detail-day">
-                  <Card.Body className="training-plan-detail-day-body">
-                    <p className="training-plan-detail-day-number">Día {index + 1}</p>
-                    <Card.Title as="h3" className="training-plan-detail-day-name">
-                      {day.name}
-                    </Card.Title>
-                    <p className="training-plan-detail-day-count">
-                      {day.blocks.length} {day.blocks.length === 1 ? 'bloque' : 'bloques'}
-                      {' · '}
-                      {exerciseCount} {exerciseCount === 1 ? 'ejercicio' : 'ejercicios'}
-                    </p>
-                    {day.blocks.length > 0 ? (
-                      day.blocks.map(block => (
-                        <section key={block.id} className="training-plan-detail-block">
-                          <h4 className="training-plan-detail-block-name">{block.name}</h4>
-                          {block.instructions?.trim() && (
-                            <p className="training-plan-detail-block-description">
-                              {block.instructions}
-                            </p>
-                          )}
-                          {block.rounds !== undefined && block.rounds !== null && (
-                            <p className="training-plan-detail-block-description">
-                              {block.rounds} {block.rounds === 1 ? 'ronda' : 'rondas'}
-                            </p>
-                          )}
-                          {block.durationSeconds !== undefined && block.durationSeconds !== null && (
-                            <p className="training-plan-detail-block-description">
-                              Duración: {block.durationSeconds} {block.durationSeconds === 1 ? 'segundo' : 'segundos'}
-                            </p>
-                          )}
-                          {block.exercises.length > 0 ? (
-                            <ul className="training-plan-detail-exercises">
-                              {block.exercises.map(exercise => {
-                                const exerciseDetails = exercises.find(
-                                  libraryExercise => libraryExercise.id === exercise.exerciseId,
-                                );
-
-                                return (
-                                  <TrainingExerciseCard
-                                    key={exercise.id}
-                                    exercise={exercise}
-                                    exerciseDetails={exerciseDetails}
-                                  />
-                                );
-                              })}
-                            </ul>
-                          ) : (
-                            <p className="training-plan-detail-empty">
-                              Este bloque aún no tiene ejercicios.
-                            </p>
-                          )}
-                        </section>
-                      ))
-                    ) : (
-                      <p className="training-plan-detail-empty">
-                        Este día aún no tiene bloques.
-                      </p>
-                    )}
-                  </Card.Body>
-                </Card>
-              </Col>
-            );
-          })}
+          {plan.days.map((day, index) => (
+            <Col key={day.id}>
+              <TrainingDayCard
+                day={day}
+                dayNumber={index + 1}
+                exercises={exercises}
+              />
+            </Col>
+          ))}
         </Row>
       ) : (
         <p className="training-plan-detail-empty">
