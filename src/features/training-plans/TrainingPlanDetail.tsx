@@ -85,6 +85,11 @@ const TrainingPlanDetail = () => {
                                     <h5 className="training-plan-detail-exercise-name">
                                       {exerciseDetails?.name ?? 'Ejercicio no disponible'}
                                     </h5>
+                                    {exerciseDetails?.muscleGroup?.trim() && (
+                                      <p className="training-plan-detail-exercise-muscle-group">
+                                        Grupo muscular: {exerciseDetails.muscleGroup}
+                                      </p>
+                                    )}
                                     <Row as="dl" xs={2} xl={4} className="g-2 training-plan-detail-exercise-data">
                                       {exercise.sets !== undefined && exercise.sets !== null && (
                                         <Col>
@@ -116,13 +121,37 @@ const TrainingPlanDetail = () => {
                                           <dd>{exercise.restSeconds} segundos</dd>
                                         </Col>
                                       )}
-                                      {exercise.notes?.trim() && (
-                                        <Col xs={12}>
-                                          <dt>Notas</dt>
-                                          <dd>{exercise.notes}</dd>
-                                        </Col>
-                                      )}
                                     </Row>
+                                    {exerciseDetails?.description?.trim() && (
+                                      <section className="training-plan-detail-exercise-section">
+                                        <h6 className="training-plan-detail-exercise-section-title">
+                                          Descripción
+                                        </h6>
+                                        <p className="training-plan-detail-exercise-section-text">
+                                          {exerciseDetails.description}
+                                        </p>
+                                      </section>
+                                    )}
+                                    {exerciseDetails?.instructions?.trim() && (
+                                      <section className="training-plan-detail-exercise-section">
+                                        <h6 className="training-plan-detail-exercise-section-title">
+                                          Instrucciones de ejecución
+                                        </h6>
+                                        <p className="training-plan-detail-exercise-section-text">
+                                          {exerciseDetails.instructions}
+                                        </p>
+                                      </section>
+                                    )}
+                                    {exercise.notes?.trim() && (
+                                      <section className="training-plan-detail-exercise-section">
+                                        <h6 className="training-plan-detail-exercise-section-title">
+                                          Indicaciones de tu entrenadora
+                                        </h6>
+                                        <p className="training-plan-detail-exercise-section-text">
+                                          {exercise.notes}
+                                        </p>
+                                      </section>
+                                    )}
                                   </li>
                                 );
                               })}

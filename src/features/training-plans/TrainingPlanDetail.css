@@ -113,6 +113,12 @@
   font-weight: 600;
 }
 
+.training-plan-detail-exercise-muscle-group {
+  margin: 0 0 0.75rem;
+  color: var(--color-text-secondary);
+  font-size: 0.875rem;
+}
+
 .training-plan-detail-exercise-data {
   margin-bottom: 0;
 }
@@ -126,4 +132,21 @@
 .training-plan-detail-exercise-data dd {
   margin: 0;
   font-weight: 600;
+}
+
+.training-plan-detail-exercise-section {
+  margin-top: 1rem;
+}
+
+.training-plan-detail-exercise-section-title {
+  margin: 0 0 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.training-plan-detail-exercise-section-text {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: 0.875rem;
+  white-space: pre-line;
 }
