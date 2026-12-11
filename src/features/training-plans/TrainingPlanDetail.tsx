@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Col, Row } from 'react-bootstrap';
 import { Link, useParams } from 'react-router';
 import exercisesData from '../../data/exercises.json';
@@ -9,6 +10,7 @@ import './TrainingPlanDetail.css';
 
 const TrainingPlanDetail = () => {
   const { planId } = useParams();
+  const [selectedDayId, setSelectedDayId] = useState<string | undefined>();
   const exercises: Exercise[] = exercisesData;
   const trainingPlans = trainingPlansData as TrainingPlan[];
   const plan = trainingPlans.find(plan => plan.id === planId);
@@ -24,6 +26,10 @@ const TrainingPlanDetail = () => {
     );
   }
 
+  const dayIndex = plan.days.findIndex(day => day.id === selectedDayId);
+  const selectedDayIndex = dayIndex === -1 ? 0 : dayIndex;
+  const selectedDay = plan.days[selectedDayIndex];
+
   return (
     <section className="training-plan-detail">
       <Link to="/" className="training-plan-detail-back">
@@ -34,17 +40,33 @@ const TrainingPlanDetail = () => {
         {plan.description}
       </p>
       <h2 className="training-plan-detail-days-title">Días de entrenamiento</h2>
-      {plan.days.length > 0 ? (
-        <Row xs={1} lg={2} className="g-3">
+      {plan.days.length > 1 && (
+        <nav
+          className="training-plan-detail-day-selector"
+          aria-label="Seleccionar día de entrenamiento"
+        >
           {plan.days.map((day, index) => (
-            <Col key={day.id}>
-              <TrainingDayCard
-                day={day}
-                dayNumber={index + 1}
-                exercises={exercises}
-              />
-            </Col>
+            <button
+              key={day.id}
+              type="button"
+              className="training-plan-detail-day-button"
+              aria-pressed={index === selectedDayIndex}
+              onClick={() => setSelectedDayId(day.id)}
+            >
+              Día {index + 1}: {day.name}
+            </button>
           ))}
+        </nav>
+      )}
+      {selectedDay ? (
+        <Row className="g-3 justify-content-center">
+          <Col xs={12} lg={8} xl={6}>
+            <TrainingDayCard
+              day={selectedDay}
+              dayNumber={selectedDayIndex + 1}
+              exercises={exercises}
+            />
+          </Col>
         </Row>
       ) : (
         <p className="training-plan-detail-empty">

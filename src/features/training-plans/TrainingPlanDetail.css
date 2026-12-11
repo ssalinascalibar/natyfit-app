@@ -42,6 +42,42 @@
   font-weight: 700;
 }
 
+.training-plan-detail-day-selector {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.training-plan-detail-day-button {
+  min-height: 2.75rem;
+  padding: 0.5rem 0.875rem;
+  color: var(--color-text);
+  background-color: var(--color-surface);
+  border: 0.0625rem solid var(--color-border);
+  border-radius: 0.5rem;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.training-plan-detail-day-button:hover {
+  border-color: var(--color-primary);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.training-plan-detail-day-button:focus-visible {
+  outline: 0.125rem solid var(--color-primary);
+  outline-offset: 0.25rem;
+}
+
+.training-plan-detail-day-button[aria-pressed='true'] {
+  color: var(--color-background);
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
 .training-plan-detail-empty {
   margin: 0;
   color: var(--color-text-secondary);
