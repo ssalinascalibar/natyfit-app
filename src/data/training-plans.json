@@ -66,5 +66,75 @@
     ],
     "createdAt": "2026-12-06",
     "updatedAt": "2026-12-06"
+  },
+  {
+    "id": "2",
+    "trainerId": "1",
+    "athleteId": "1",
+    "name": "Entrenamiento funcional EMOM",
+    "description": "Trabajar fuerza, resistencia muscular y capacidad cardiovascular.",
+    "status": "draft",
+    "days": [
+      {
+        "id": "3",
+        "name": "Lunes",
+        "blocks": [
+          {
+            "id": "training-block-3",
+            "name": "Calentamiento",
+            "rounds": 3,
+            "exercises": [
+              {
+                "id": "training-exercise-5",
+                "exerciseId": "5",
+                "durationSeconds": 30
+              },
+              {
+                "id": "training-exercise-6",
+                "exerciseId": "6",
+                "reps": 10
+              },
+              {
+                "id": "training-exercise-7",
+                "exerciseId": "7",
+                "reps": 10,
+                "notes": "Hacia adelante y atrás."
+              }
+            ]
+          },
+          {
+            "id": "training-block-4",
+            "name": "EMOM",
+            "instructions": "Realizar un ejercicio al inicio de cada minuto. Descansar el tiempo restante.",
+            "rounds": 4,
+            "durationSeconds": 1200,
+            "exercises": [
+              {
+                "id": "training-exercise-8",
+                "exerciseId": "8"
+              },
+              {
+                "id": "training-exercise-9",
+                "exerciseId": "9"
+              },
+              {
+                "id": "training-exercise-10",
+                "exerciseId": "4"
+              },
+              {
+                "id": "training-exercise-11",
+                "exerciseId": "10"
+              },
+              {
+                "id": "training-exercise-12",
+                "exerciseId": "5"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "createdAt": "2026-12-11",
+    "updatedAt": "2026-12-11"
   }
 ]
