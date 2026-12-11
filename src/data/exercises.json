@@ -226,5 +226,59 @@
     "name": "Thrusters",
     "muscleGroup": "Funcional",
     "isActive": true
+  },
+  {
+    "id": "39",
+    "name": "Press banca en tres ángulos",
+    "muscleGroup": "Pectorales",
+    "isActive": true
+  },
+  {
+    "id": "40",
+    "name": "Salto sobre BOSU",
+    "muscleGroup": "Funcional",
+    "isActive": true
+  },
+  {
+    "id": "41",
+    "name": "Saltos",
+    "muscleGroup": "Funcional",
+    "isActive": true
+  },
+  {
+    "id": "42",
+    "name": "Abdominal codo a rodilla",
+    "muscleGroup": "Zona media",
+    "isActive": true
+  },
+  {
+    "id": "43",
+    "name": "Abdominal con piernas a 90°",
+    "muscleGroup": "Zona media",
+    "isActive": true
+  },
+  {
+    "id": "44",
+    "name": "Push ups con balón medicinal",
+    "muscleGroup": "Pectorales",
+    "isActive": true
+  },
+  {
+    "id": "45",
+    "name": "Ejercicio cardiovascular",
+    "muscleGroup": "Cardiovascular",
+    "isActive": true
+  },
+  {
+    "id": "46",
+    "name": "Salto desde punto neutro",
+    "muscleGroup": "Funcional",
+    "isActive": true
+  },
+  {
+    "id": "47",
+    "name": "Press frontal con disco",
+    "muscleGroup": "Hombros",
+    "isActive": true
   }
 ]

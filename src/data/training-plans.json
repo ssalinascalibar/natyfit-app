@@ -136,5 +136,561 @@
     ],
     "createdAt": "2026-12-11",
     "updatedAt": "2026-12-11"
+  },
+  {
+    "id": "3",
+    "trainerId": "1",
+    "athleteId": "1",
+    "name": "Entrenamiento de musculación",
+    "description": "Cargas al 85% de la capacidad máxima. Un minuto de descanso por ejercicio realizado.",
+    "status": "draft",
+    "days": [
+      {
+        "id": "4",
+        "name": "Lunes",
+        "blocks": [
+          {
+            "id": "training-block-5",
+            "name": "Press banca e intermedio",
+            "instructions": "Press banca en tres ángulos con push ups como ejercicio intermedio.",
+            "exercises": [
+              {
+                "id": "training-exercise-13",
+                "exerciseId": "39",
+                "sets": 4,
+                "reps": 12,
+                "restSeconds": 60,
+                "notes": "En tres ángulos."
+              },
+              {
+                "id": "training-exercise-14",
+                "exerciseId": "4",
+                "reps": 10,
+                "restSeconds": 60
+              }
+            ]
+          },
+          {
+            "id": "training-block-6",
+            "name": "Apertura en polea e intermedio",
+            "instructions": "Apertura en polea con elevación frontal con disco como ejercicio intermedio.",
+            "exercises": [
+              {
+                "id": "training-exercise-15",
+                "exerciseId": "11",
+                "sets": 4,
+                "reps": 12,
+                "restSeconds": 60
+              },
+              {
+                "id": "training-exercise-16",
+                "exerciseId": "24",
+                "reps": 10,
+                "restSeconds": 60
+              }
+            ]
+          },
+          {
+            "id": "training-block-7",
+            "name": "Fondos con carga e intermedio",
+            "instructions": "Fondos con carga con elevación de rodillas como ejercicio intermedio.",
+            "exercises": [
+              {
+                "id": "training-exercise-17",
+                "exerciseId": "12",
+                "sets": 4,
+                "reps": 12,
+                "restSeconds": 60
+              },
+              {
+                "id": "training-exercise-18",
+                "exerciseId": "36",
+                "reps": 10,
+                "restSeconds": 60
+              }
+            ]
+          },
+          {
+            "id": "training-block-8",
+            "name": "Musculación",
+            "exercises": [
+              {
+                "id": "training-exercise-19",
+                "exerciseId": "17",
+                "sets": 4,
+                "restSeconds": 60
+              },
+              {
+                "id": "training-exercise-20",
+                "exerciseId": "18",
+                "sets": 4,
+                "reps": 12,
+                "restSeconds": 60
+              },
+              {
+                "id": "training-exercise-21",
+                "exerciseId": "19",
+                "sets": 4,
+                "reps": 12,
+                "restSeconds": 60
+              }
+            ]
+          },
+          {
+            "id": "training-block-9",
+            "name": "Cardio final",
+            "exercises": [
+              {
+                "id": "training-exercise-22",
+                "exerciseId": "45",
+                "durationSeconds": 1200
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "5",
+        "name": "Martes",
+        "blocks": [
+          {
+            "id": "training-block-10",
+            "name": "Musculación",
+            "exercises": [
+              {
+                "id": "training-exercise-23",
+                "exerciseId": "26",
+                "sets": 3,
+                "restSeconds": 60,
+                "notes": "Series piramidales de 1 a 10. Máquina n.º 10. Ida y vuelta cuenta como una serie."
+              }
+            ]
+          },
+          {
+            "id": "training-block-11",
+            "name": "Sentadilla y transferencia",
+            "instructions": "Sentadilla con barra olímpica con salto sobre BOSU como transferencia.",
+            "exercises": [
+              {
+                "id": "training-exercise-24",
+                "exerciseId": "1",
+                "sets": 4,
+                "reps": 12,
+                "restSeconds": 60
+              },
+              {
+                "id": "training-exercise-25",
+                "exerciseId": "40",
+                "reps": 10,
+                "restSeconds": 60,
+                "notes": "Salto con inestabilidad sobre BOSU."
+              }
+            ]
+          },
+          {
+            "id": "training-block-12",
+            "name": "Estocada y transferencia",
+            "instructions": "Estocada en banco romano con zancadas como transferencia.",
+            "exercises": [
+              {
+                "id": "training-exercise-26",
+                "exerciseId": "27",
+                "sets": 4,
+                "reps": 12,
+                "restSeconds": 60,
+                "notes": "Con carga."
+              },
+              {
+                "id": "training-exercise-27",
+                "exerciseId": "28",
+                "reps": 10,
+                "restSeconds": 60
+              }
+            ]
+          },
+          {
+            "id": "training-block-13",
+            "name": "Hack squat y transferencia",
+            "instructions": "Hack squat con sentadilla estática como transferencia, seguida de saltos.",
+            "exercises": [
+              {
+                "id": "training-exercise-28",
+                "exerciseId": "29",
+                "sets": 4,
+                "reps": 12,
+                "restSeconds": 60,
+                "notes": "Máquina n.º 87."
+              },
+              {
+                "id": "training-exercise-29",
+                "exerciseId": "30",
+                "durationSeconds": 30,
+                "restSeconds": 60
+              },
+              {
+                "id": "training-exercise-30",
+                "exerciseId": "41",
+                "reps": 30,
+                "restSeconds": 60
+              }
+            ]
+          },
+          {
+            "id": "training-block-14",
+            "name": "Cardio final",
+            "exercises": [
+              {
+                "id": "training-exercise-31",
+                "exerciseId": "45",
+                "durationSeconds": 1800
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "6",
+        "name": "Miércoles",
+        "blocks": [
+          {
+            "id": "training-block-15",
+            "name": "Musculación",
+            "exercises": [
+              {
+                "id": "training-exercise-32",
+                "exerciseId": "14",
+                "sets": 4,
+                "reps": 12,
+                "restSeconds": 60,
+                "notes": "Agarre cerrado. Máquina n.º 7."
+              }
+            ]
+          },
+          {
+            "id": "training-block-16",
+            "name": "Tríceps en máquina y transferencia",
+            "instructions": "Tríceps en máquina con push ups como transferencia.",
+            "exercises": [
+              {
+                "id": "training-exercise-33",
+                "exerciseId": "20",
+                "sets": 4,
+                "reps": 12,
+                "restSeconds": 60,
+                "notes": "Máquina n.º 9."
+              },
+              {
+                "id": "training-exercise-34",
+                "exerciseId": "4",
+                "restSeconds": 60,
+                "notes": "Agarre cerrado."
+              }
+            ]
+          },
+          {
+            "id": "training-block-17",
+            "name": "Musculación",
+            "exercises": [
+              {
+                "id": "training-exercise-35",
+                "exerciseId": "16",
+                "sets": 4,
+                "reps": 12,
+                "restSeconds": 60
+              },
+              {
+                "id": "training-exercise-36",
+                "exerciseId": "42",
+                "reps": 20,
+                "restSeconds": 60
+              },
+              {
+                "id": "training-exercise-37",
+                "exerciseId": "15",
+                "sets": 4,
+                "reps": 12,
+                "restSeconds": 60
+              },
+              {
+                "id": "training-exercise-38",
+                "exerciseId": "21",
+                "sets": 4,
+                "reps": 12,
+                "restSeconds": 60
+              },
+              {
+                "id": "training-exercise-39",
+                "exerciseId": "22",
+                "sets": 4,
+                "reps": 12,
+                "restSeconds": 60
+              },
+              {
+                "id": "training-exercise-40",
+                "exerciseId": "23",
+                "sets": 4,
+                "reps": 12,
+                "restSeconds": 60
+              },
+              {
+                "id": "training-exercise-41",
+                "exerciseId": "44",
+                "sets": 4,
+                "reps": 20,
+                "restSeconds": 60,
+                "notes": "Utilizar un balón medicinal pequeño."
+              }
+            ]
+          },
+          {
+            "id": "training-block-18",
+            "name": "Cardio final",
+            "exercises": [
+              {
+                "id": "training-exercise-42",
+                "exerciseId": "45",
+                "durationSeconds": 900
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "7",
+        "name": "Jueves",
+        "blocks": [
+          {
+            "id": "training-block-19",
+            "name": "Peso muerto y transferencia",
+            "instructions": "Peso muerto con swing como transferencia.",
+            "exercises": [
+              {
+                "id": "training-exercise-43",
+                "exerciseId": "8",
+                "sets": 4,
+                "reps": 12,
+                "restSeconds": 60
+              },
+              {
+                "id": "training-exercise-44",
+                "exerciseId": "37",
+                "reps": 20,
+                "restSeconds": 60
+              }
+            ]
+          },
+          {
+            "id": "training-block-20",
+            "name": "Leg curl y transferencia",
+            "instructions": "Leg curl con thrusters como transferencia.",
+            "exercises": [
+              {
+                "id": "training-exercise-45",
+                "exerciseId": "2",
+                "sets": 4,
+                "reps": 12,
+                "restSeconds": 60,
+                "notes": "Máquina n.º 13."
+              },
+              {
+                "id": "training-exercise-46",
+                "exerciseId": "38",
+                "reps": 20,
+                "restSeconds": 60
+              }
+            ]
+          },
+          {
+            "id": "training-block-21",
+            "name": "Musculación",
+            "exercises": [
+              {
+                "id": "training-exercise-47",
+                "exerciseId": "31",
+                "sets": 4,
+                "reps": 12,
+                "restSeconds": 60
+              },
+              {
+                "id": "training-exercise-48",
+                "exerciseId": "43",
+                "reps": 20,
+                "restSeconds": 60,
+                "notes": "Piernas a 90°."
+              },
+              {
+                "id": "training-exercise-49",
+                "exerciseId": "32",
+                "sets": 4,
+                "reps": 20,
+                "restSeconds": 60
+              }
+            ]
+          },
+          {
+            "id": "training-block-22",
+            "name": "Aductores y abductores",
+            "instructions": "Aductores y abductores: indicación conjunta de 4 series de 12 repeticiones.",
+            "exercises": [
+              {
+                "id": "training-exercise-50",
+                "exerciseId": "33",
+                "restSeconds": 60
+              },
+              {
+                "id": "training-exercise-51",
+                "exerciseId": "34",
+                "restSeconds": 60
+              }
+            ]
+          },
+          {
+            "id": "training-block-23",
+            "name": "Prensa de piernas y transferencia",
+            "instructions": "Prensa de piernas con salto desde punto neutro como transferencia.",
+            "exercises": [
+              {
+                "id": "training-exercise-52",
+                "exerciseId": "35",
+                "sets": 4,
+                "reps": 12,
+                "restSeconds": 60,
+                "notes": "Alternativa: prensa Hammer."
+              },
+              {
+                "id": "training-exercise-53",
+                "exerciseId": "46",
+                "reps": 20,
+                "restSeconds": 60
+              }
+            ]
+          },
+          {
+            "id": "training-block-24",
+            "name": "Cardio final",
+            "exercises": [
+              {
+                "id": "training-exercise-54",
+                "exerciseId": "45",
+                "durationSeconds": 1800
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "8",
+        "name": "Viernes",
+        "blocks": [
+          {
+            "id": "training-block-25",
+            "name": "Press banca plano y transferencia",
+            "instructions": "Press banca plano con elevación frontal con disco como transferencia.",
+            "exercises": [
+              {
+                "id": "training-exercise-55",
+                "exerciseId": "3",
+                "sets": 4,
+                "reps": 12,
+                "restSeconds": 60
+              },
+              {
+                "id": "training-exercise-56",
+                "exerciseId": "24",
+                "reps": 15,
+                "restSeconds": 60
+              }
+            ]
+          },
+          {
+            "id": "training-block-26",
+            "name": "Lat pull y transferencia",
+            "instructions": "Lat pull con elevaciones laterales con mancuernas como transferencia.",
+            "exercises": [
+              {
+                "id": "training-exercise-57",
+                "exerciseId": "14",
+                "sets": 4,
+                "reps": 12,
+                "restSeconds": 60,
+                "notes": "Agarre amplio."
+              },
+              {
+                "id": "training-exercise-58",
+                "exerciseId": "25",
+                "reps": 15,
+                "restSeconds": 60
+              }
+            ]
+          },
+          {
+            "id": "training-block-27",
+            "name": "Bíceps 21 e intermedio",
+            "instructions": "Bíceps 21 con elevación de rodillas como ejercicio intermedio.",
+            "exercises": [
+              {
+                "id": "training-exercise-59",
+                "exerciseId": "17",
+                "sets": 3,
+                "restSeconds": 60
+              },
+              {
+                "id": "training-exercise-60",
+                "exerciseId": "36",
+                "restSeconds": 60
+              }
+            ]
+          },
+          {
+            "id": "training-block-28",
+            "name": "Musculación",
+            "exercises": [
+              {
+                "id": "training-exercise-61",
+                "exerciseId": "23",
+                "sets": 4,
+                "reps": 15,
+                "restSeconds": 60,
+                "notes": "En tres ángulos."
+              }
+            ]
+          },
+          {
+            "id": "training-block-29",
+            "name": "Pectoral fly y press frontal",
+            "instructions": "Pectoral fly seguido de press frontal con disco.",
+            "exercises": [
+              {
+                "id": "training-exercise-62",
+                "exerciseId": "13",
+                "sets": 4,
+                "reps": 12,
+                "restSeconds": 60,
+                "notes": "Máquina n.º 3."
+              },
+              {
+                "id": "training-exercise-63",
+                "exerciseId": "47",
+                "reps": 15,
+                "restSeconds": 60
+              }
+            ]
+          },
+          {
+            "id": "training-block-30",
+            "name": "Cardio final",
+            "exercises": [
+              {
+                "id": "training-exercise-64",
+                "exerciseId": "45",
+                "durationSeconds": 900
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "createdAt": "2026-12-11",
+    "updatedAt": "2026-12-11"
   }
 ]
