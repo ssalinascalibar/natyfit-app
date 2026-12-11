@@ -1,5 +1,6 @@
 import { Card } from 'react-bootstrap';
 import type { TrainingDay } from '../../shared/models/training-day';
+import { formatDuration } from '../../shared/utils/formatDuration';
 import type { Exercise } from '../exercises/models/exercise';
 import TrainingExerciseCard from './TrainingExerciseCard';
 import './TrainingDayCard.css';
@@ -48,7 +49,7 @@ const TrainingDayCard = ({
               )}
               {block.durationSeconds !== undefined && block.durationSeconds !== null && (
                 <p className="training-plan-detail-block-description">
-                  Duración: {block.durationSeconds} {block.durationSeconds === 1 ? 'segundo' : 'segundos'}
+                  Duración: {formatDuration(block.durationSeconds)}
                 </p>
               )}
               {block.exercises.length > 0 ? (

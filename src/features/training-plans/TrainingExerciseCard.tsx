@@ -1,5 +1,6 @@
 import { Col, Row } from 'react-bootstrap';
 import type { TrainingExercise } from '../../shared/models/training-exercise';
+import { formatDuration } from '../../shared/utils/formatDuration';
 import type { Exercise } from '../exercises/models/exercise';
 import './TrainingExerciseCard.css';
 
@@ -59,13 +60,13 @@ const TrainingExerciseCard = ({
       {exercise.durationSeconds !== undefined && exercise.durationSeconds !== null && (
         <Col>
           <dt>Duración</dt>
-          <dd>{exercise.durationSeconds} segundos</dd>
+          <dd>{formatDuration(exercise.durationSeconds)}</dd>
         </Col>
       )}
       {exercise.restSeconds !== undefined && exercise.restSeconds !== null && (
         <Col>
           <dt>Descanso</dt>
-          <dd>{exercise.restSeconds} segundos</dd>
+          <dd>{formatDuration(exercise.restSeconds)}</dd>
         </Col>
       )}
     </Row>
