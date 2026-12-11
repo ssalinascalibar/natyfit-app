@@ -2,7 +2,9 @@ import { Container } from 'react-bootstrap'
 import { Routes, Route } from 'react-router'
 import Header from './shared/components/header/Header'
 import Footer from './shared/components/footer/Footer'
+import TrainerLayout from './layouts/TrainerLayout'
 import AthleteDashboard from './features/athletes/AthleteDashboard'
+import TrainerDashboard from './features/trainers/TrainerDashboard'
 import TrainingPlanDetail from './features/training-plans/TrainingPlanDetail'
 import './App.css'
 
@@ -17,6 +19,9 @@ const App = () => {
             path="/training-plans/:planId"
             element={<TrainingPlanDetail />}
           />
+          <Route path="/trainer" element={<TrainerLayout />}>
+            <Route index element={<TrainerDashboard />} />
+          </Route>
         </Routes>
       </Container>
       <Footer />

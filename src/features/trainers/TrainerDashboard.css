@@ -1,0 +1,18 @@
+.trainer-dashboard {
+  color: var(--color-text);
+}
+
+.trainer-dashboard-greeting {
+  margin: 0 0 0.5rem;
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.trainer-dashboard-name {
+  color: var(--color-primary);
+}
+
+.trainer-dashboard-welcome {
+  margin: 0;
+  color: var(--color-text-secondary);
+}
