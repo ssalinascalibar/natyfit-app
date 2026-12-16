@@ -1,3 +1,79 @@
 .trainer-layout {
   padding-block: 2rem;
 }
+
+.trainer-menu-toggle {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.625rem 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.5rem;
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+.trainer-menu-toggle:hover {
+  border-color: var(--color-primary);
+}
+
+.trainer-navigation {
+  display: none;
+  margin-top: 1rem;
+  padding: 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+  background-color: var(--color-surface);
+}
+
+.trainer-navigation.is-open {
+  display: block;
+}
+
+.trainer-navigation-list {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.trainer-navigation-link {
+  display: block;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.625rem 0.75rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background-color: transparent;
+  color: var(--color-text-secondary);
+  text-align: left;
+  text-decoration: none;
+}
+
+.trainer-navigation-link.active {
+  background-color: var(--color-primary);
+  color: var(--color-background);
+  font-weight: 600;
+}
+
+.trainer-navigation-link:disabled {
+  cursor: not-allowed;
+}
+
+.trainer-menu-toggle:focus-visible,
+.trainer-navigation-link:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+@media (min-width: 992px) {
+  .trainer-menu-toggle {
+    display: none;
+  }
+
+  .trainer-navigation {
+    display: block;
+    margin-top: 0;
+  }
+}

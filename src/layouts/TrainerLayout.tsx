@@ -1,10 +1,74 @@
-import { Outlet } from 'react-router';
+import { useState } from 'react';
+import { Col, Row } from 'react-bootstrap';
+import { NavLink, Outlet } from 'react-router';
 import './TrainerLayout.css';
 
-const TrainerLayout = () => (
-  <div className="trainer-layout">
-    <Outlet />
-  </div>
-);
+const TrainerLayout = () => {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  return (
+    <div className="trainer-layout">
+      <Row className="g-4">
+        <Col xs={12} lg={3}>
+          <button
+            type="button"
+            className="trainer-menu-toggle"
+            aria-expanded={isMenuOpen}
+            aria-controls="trainer-navigation"
+            onClick={() => setIsMenuOpen(previousIsOpen => !previousIsOpen)}
+          >
+            {isMenuOpen ? 'Cerrar menú' : 'Abrir menú'}
+          </button>
+          <nav
+            id="trainer-navigation"
+            className={`trainer-navigation${isMenuOpen ? ' is-open' : ''}`}
+            aria-label="Navegación de la entrenadora"
+          >
+            <ul className="trainer-navigation-list">
+              <li>
+                <NavLink
+                  to="/trainer"
+                  end
+                  className="trainer-navigation-link"
+                  onClick={() => setIsMenuOpen(false)}
+                >
+                  Dashboard
+                </NavLink>
+              </li>
+              <li>
+                <button type="button" className="trainer-navigation-link" disabled>
+                  Deportistas
+                </button>
+              </li>
+              <li>
+                <button type="button" className="trainer-navigation-link" disabled>
+                  Ejercicios
+                </button>
+              </li>
+              <li>
+                <button type="button" className="trainer-navigation-link" disabled>
+                  Plantillas
+                </button>
+              </li>
+              <li>
+                <button type="button" className="trainer-navigation-link" disabled>
+                  Planificaciones
+                </button>
+              </li>
+              <li>
+                <button type="button" className="trainer-navigation-link" disabled>
+                  Membresías
+                </button>
+              </li>
+            </ul>
+          </nav>
+        </Col>
+        <Col xs={12} lg={9}>
+          <Outlet />
+        </Col>
+      </Row>
+    </div>
+  );
+};
 
 export default TrainerLayout;
