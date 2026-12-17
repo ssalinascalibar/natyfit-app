@@ -4,13 +4,42 @@
 }
 
 .app-header-brand {
-  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
   color: var(--color-text);
   font-size: 1.75rem;
   font-weight: 700;
   line-height: 1.2;
+  text-decoration: none;
+}
+
+.app-header-brand:hover {
+  color: var(--color-primary);
 }
 
 .app-header-brand-primary {
   color: var(--color-primary);
+}
+
+.app-header-trainer-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.5rem;
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.app-header-trainer-link:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.app-header-brand:focus-visible,
+.app-header-trainer-link:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
 }
