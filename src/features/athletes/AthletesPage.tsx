@@ -1,15 +1,28 @@
-import { Table } from 'react-bootstrap';
+import { useState } from 'react';
+import { Button, Table } from 'react-bootstrap';
 import { useTrainingContext } from '../../context/TrainingContext';
+import AthleteCreateModal from './AthleteCreateModal';
 import './AthletesPage.css';
 
 const AthletesPage = () => {
   const { athletes } = useTrainingContext();
+  const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
 
   return (
     <section className="athletes-page">
-      <h1 id="athletes-page-title" className="athletes-page-title">
-        Deportistas
-      </h1>
+      <header className="athletes-page-header">
+        <h1 id="athletes-page-title" className="athletes-page-title">
+          Deportistas
+        </h1>
+        <Button
+          variant="primary"
+          className="athlete-create-primary"
+          type="button"
+          onClick={() => setIsCreateModalOpen(true)}
+        >
+          Nuevo deportista
+        </Button>
+      </header>
       {athletes.length === 0 ? (
         <p className="athletes-page-empty">No hay deportistas registrados.</p>
       ) : (
@@ -44,6 +57,10 @@ const AthletesPage = () => {
           </tbody>
         </Table>
       )}
+      <AthleteCreateModal
+        show={isCreateModalOpen}
+        onClose={() => setIsCreateModalOpen(false)}
+      />
     </section>
   );
 };

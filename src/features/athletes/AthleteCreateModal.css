@@ -1,0 +1,59 @@
+.athlete-create-modal {
+  --bs-modal-bg: var(--color-surface);
+  --bs-modal-color: var(--color-text);
+  --bs-modal-border-color: var(--color-border);
+  --bs-modal-header-border-color: var(--color-border);
+  --bs-modal-footer-border-color: var(--color-border);
+  --bs-form-invalid-color: var(--color-text);
+  --bs-form-invalid-border-color: var(--color-text-secondary);
+}
+
+.athlete-create-form {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.athlete-create-form .modal-body {
+  display: grid;
+  gap: 1rem;
+}
+
+.athlete-create-form .form-control {
+  min-height: 2.75rem;
+  background-color: var(--color-background);
+  color: var(--color-text);
+  border-color: var(--color-border);
+}
+
+.athlete-create-form .form-control.is-invalid {
+  border-color: var(--bs-form-invalid-border-color);
+}
+
+.athlete-create-modal .btn,
+.athlete-create-primary {
+  min-height: 2.75rem;
+}
+
+.athlete-create-primary {
+  --bs-btn-color: var(--color-background);
+  --bs-btn-bg: var(--color-primary);
+  --bs-btn-border-color: var(--color-primary);
+  --bs-btn-hover-color: var(--color-text);
+  --bs-btn-hover-bg: var(--color-background);
+  --bs-btn-hover-border-color: var(--color-primary);
+  --bs-btn-active-color: var(--color-text);
+  --bs-btn-active-bg: var(--color-background);
+  --bs-btn-active-border-color: var(--color-primary);
+
+  font-weight: 600;
+}
+
+.athlete-create-form .form-control:focus-visible,
+.athlete-create-modal .btn:focus-visible,
+.athlete-create-modal .btn-close:focus-visible,
+.athlete-create-primary:focus-visible {
+  outline: 0.125rem solid var(--color-primary);
+  outline-offset: 0.125rem;
+  box-shadow: none;
+}
