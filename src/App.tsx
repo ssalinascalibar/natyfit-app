@@ -9,6 +9,7 @@ import AthletesPage from './features/athletes/AthletesPage'
 import ExercisesPage from './features/exercises/ExercisesPage'
 import TrainerDashboard from './features/trainers/TrainerDashboard'
 import TrainingPlanDetail from './features/training-plans/TrainingPlanDetail'
+import TrainingPlansPage from './features/training-plans/TrainingPlansPage'
 import './App.css'
 
 const App = () => {
@@ -27,6 +28,7 @@ const App = () => {
             <Route path="athletes" element={<AthletesPage />} />
             <Route path="athletes/:athleteId" element={<AthleteDetail />} />
             <Route path="exercises" element={<ExercisesPage />} />
+            <Route path="training-plans" element={<TrainingPlansPage />} />
           </Route>
         </Routes>
       </Container>
