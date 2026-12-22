@@ -1,0 +1,61 @@
+.exercise-form-modal {
+  --bs-modal-bg: var(--color-surface);
+  --bs-modal-color: var(--color-text);
+  --bs-modal-border-color: var(--color-border);
+  --bs-modal-header-border-color: var(--color-border);
+  --bs-modal-footer-border-color: var(--color-border);
+  --bs-form-invalid-color: var(--color-text);
+  --bs-form-invalid-border-color: var(--color-text-secondary);
+
+  color-scheme: dark;
+}
+
+.exercise-form-fields {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.exercise-form-fields .modal-body {
+  display: grid;
+  gap: 1rem;
+}
+
+.exercise-form-fields .form-control {
+  min-height: 2.75rem;
+  background-color: var(--color-background);
+  color: var(--color-text);
+  border-color: var(--color-border);
+}
+
+.exercise-form-fields .form-control.is-invalid {
+  border-color: var(--bs-form-invalid-border-color);
+}
+
+.exercise-form-modal .btn,
+.exercise-form-primary {
+  min-height: 2.75rem;
+}
+
+.exercise-form-primary {
+  --bs-btn-color: var(--color-background);
+  --bs-btn-bg: var(--color-primary);
+  --bs-btn-border-color: var(--color-primary);
+  --bs-btn-hover-color: var(--color-text);
+  --bs-btn-hover-bg: var(--color-background);
+  --bs-btn-hover-border-color: var(--color-primary);
+  --bs-btn-active-color: var(--color-text);
+  --bs-btn-active-bg: var(--color-background);
+  --bs-btn-active-border-color: var(--color-primary);
+
+  font-weight: 600;
+}
+
+.exercise-form-fields .form-control:focus-visible,
+.exercise-form-modal .btn:focus-visible,
+.exercise-form-modal .btn-close:focus-visible,
+.exercise-form-primary:focus-visible {
+  outline: 0.125rem solid var(--color-primary);
+  outline-offset: 0.125rem;
+  box-shadow: none;
+}

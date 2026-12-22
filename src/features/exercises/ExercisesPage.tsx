@@ -1,19 +1,19 @@
 import { useState } from 'react';
 import { Button, Col, Form, Row, Table } from 'react-bootstrap';
-import exercisesData from '../../data/exercises.json';
-import type { Exercise } from './models/exercise';
+import { useTrainingContext } from '../../context/TrainingContext';
+import ExerciseFormModal from './ExerciseFormModal';
 import './ExercisesPage.css';
 
-const exercises: Exercise[] = exercisesData;
-const muscleGroups = [...new Set(
-  exercises.map(exercise => exercise.muscleGroup?.trim() ?? '').filter(group => group !== ''),
-)].sort((first, second) => first.localeCompare(second, 'es'));
-
 const ExercisesPage = () => {
+  const { exercises } = useTrainingContext();
+  const [isFormOpen, setIsFormOpen] = useState(false);
   const [search, setSearch] = useState('');
   const [muscleGroup, setMuscleGroup] = useState('');
   const [status, setStatus] = useState('all');
   const normalizedSearch = search.trim().toLowerCase();
+  const muscleGroups = [...new Set(
+    exercises.map(exercise => exercise.muscleGroup?.trim() ?? '').filter(group => group !== ''),
+  )].sort((first, second) => first.localeCompare(second, 'es'));
 
   const filteredExercises = exercises.filter(exercise => {
     const matchesName = exercise.name.toLowerCase().includes(normalizedSearch);
@@ -29,11 +29,26 @@ const ExercisesPage = () => {
     setStatus('all');
   };
 
+  const handleExerciseCreated = () => {
+    clearFilters();
+    setIsFormOpen(false);
+  };
+
   return (
     <section className="exercises-page">
-      <h1 id="exercises-page-title" className="exercises-page-title">
-        Biblioteca de ejercicios
-      </h1>
+      <header className="exercises-page-header">
+        <h1 id="exercises-page-title" className="exercises-page-title">
+          Biblioteca de ejercicios
+        </h1>
+        <Button
+          variant="primary"
+          className="exercise-form-primary"
+          type="button"
+          onClick={() => setIsFormOpen(true)}
+        >
+          Nuevo ejercicio
+        </Button>
+      </header>
       <Form className="exercises-page-filters" data-bs-theme="dark" onSubmit={event => event.preventDefault()}>
         <Row className="g-3 align-items-end">
           <Col xs={12} md={6} xl={4}>
@@ -94,6 +109,13 @@ const ExercisesPage = () => {
             ))}
           </tbody>
         </Table>
+      )}
+      {isFormOpen && (
+        <ExerciseFormModal
+          muscleGroups={muscleGroups}
+          onClose={() => setIsFormOpen(false)}
+          onCreated={handleExerciseCreated}
+        />
       )}
     </section>
   );
