@@ -1,0 +1,41 @@
+.exercises-page-title {
+  margin: 0 0 1.5rem;
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.exercises-page-empty {
+  margin: 0;
+  color: var(--color-text-secondary);
+}
+
+.exercises-page .table-responsive {
+  border: 0.0625rem solid var(--color-border);
+  border-radius: 0.75rem;
+  background-color: var(--color-surface);
+}
+
+.exercises-page-table {
+  --bs-table-color: var(--color-text);
+  --bs-table-bg: var(--color-surface);
+  --bs-table-border-color: var(--color-border);
+
+  margin-bottom: 0;
+}
+
+.exercises-page-table > :not(caption) > * > * {
+  padding: 0.75rem 1rem;
+}
+
+.exercises-page-table thead th {
+  color: var(--color-text-secondary);
+}
+
+.exercises-page-table tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.exercises-page-table td.exercises-page-status-active {
+  color: var(--color-primary);
+  font-weight: 600;
+}
