@@ -1,7 +1,8 @@
 import { useState } from 'react';
-import { Card, Col, Form, Row } from 'react-bootstrap';
+import { Button, Card, Col, Form, Row } from 'react-bootstrap';
 import { Link } from 'react-router';
 import { useTrainingContext } from '../../context/TrainingContext';
+import type { TrainingDay } from '../../shared/models/training-day';
 import './TrainingPlanBuilder.css';
 
 const TrainingPlanBuilder = () => {
@@ -9,6 +10,23 @@ const TrainingPlanBuilder = () => {
   const [name, setName] = useState('');
   const [athleteId, setAthleteId] = useState('');
   const [description, setDescription] = useState('');
+  const [days, setDays] = useState<TrainingDay[]>([]);
+
+  const addDay = () => {
+    const day: TrainingDay = { id: crypto.randomUUID(), name: '', blocks: [] };
+
+    setDays(previousDays => [...previousDays, day]);
+  };
+
+  const renameDay = (dayId: string, dayName: string) => {
+    setDays(previousDays => previousDays.map(day => (
+      day.id === dayId ? { ...day, name: dayName } : day
+    )));
+  };
+
+  const removeDay = (dayId: string) => {
+    setDays(previousDays => previousDays.filter(day => day.id !== dayId));
+  };
 
   return (
     <section className="training-plan-builder">
@@ -61,6 +79,44 @@ const TrainingPlanBuilder = () => {
             </Row>
           </Card.Body>
         </Card>
+
+        <section className="training-plan-builder-days" aria-labelledby="training-plan-days-title">
+          <header className="training-plan-builder-days-header">
+            <h2 id="training-plan-days-title">Días de entrenamiento</h2>
+            <Button type="button" variant="outline-light" onClick={addDay}>
+              Agregar día
+            </Button>
+          </header>
+          {days.length === 0 && <p className="training-plan-builder-days-empty">Aún no hay días de entrenamiento.</p>}
+          {days.map((day, index) => (
+            <Card
+              key={day.id}
+              as="section"
+              className="training-plan-builder-card"
+              aria-labelledby={`training-plan-day-${day.id}-title`}
+            >
+              <Card.Body>
+                <header className="training-plan-builder-days-header">
+                  <Card.Title as="h3" id={`training-plan-day-${day.id}-title`}>
+                    Día {index + 1}
+                  </Card.Title>
+                  <Button
+                    type="button"
+                    variant="outline-light"
+                    aria-label={`Eliminar día ${index + 1}`}
+                    onClick={() => removeDay(day.id)}
+                  >
+                    Eliminar día
+                  </Button>
+                </header>
+                <Form.Group controlId={`training-plan-day-${day.id}-name`}>
+                  <Form.Label>Nombre del día</Form.Label>
+                  <Form.Control value={day.name} onChange={event => renameDay(day.id, event.target.value)} />
+                </Form.Group>
+              </Card.Body>
+            </Card>
+          ))}
+        </section>
       </Form>
     </section>
   );
