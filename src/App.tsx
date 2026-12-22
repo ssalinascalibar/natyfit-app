@@ -4,6 +4,7 @@ import Header from './shared/components/header/Header'
 import Footer from './shared/components/footer/Footer'
 import TrainerLayout from './layouts/TrainerLayout'
 import AthleteDashboard from './features/athletes/AthleteDashboard'
+import AthletesPage from './features/athletes/AthletesPage'
 import TrainerDashboard from './features/trainers/TrainerDashboard'
 import TrainingPlanDetail from './features/training-plans/TrainingPlanDetail'
 import './App.css'
@@ -21,6 +22,7 @@ const App = () => {
           />
           <Route path="/trainer" element={<TrainerLayout />}>
             <Route index element={<TrainerDashboard />} />
+            <Route path="athletes" element={<AthletesPage />} />
           </Route>
         </Routes>
       </Container>
