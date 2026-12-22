@@ -1,0 +1,54 @@
+.athlete-detail {
+  display: grid;
+  gap: 1rem;
+  overflow-wrap: anywhere;
+}
+
+.athlete-detail-back {
+  justify-self: start;
+  color: var(--color-primary);
+}
+
+.athlete-detail-back:hover {
+  color: var(--color-text);
+}
+
+.athlete-detail-title {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.athlete-detail-card {
+  --bs-card-bg: var(--color-surface);
+  --bs-card-color: var(--color-text);
+  --bs-card-border-color: var(--color-border);
+  --bs-card-border-radius: 0.75rem;
+}
+
+.athlete-detail-card h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.athlete-detail-data {
+  margin-bottom: 0;
+}
+
+.athlete-detail-data dt,
+.athlete-detail-message {
+  color: var(--color-text-secondary);
+}
+
+.athlete-detail-data dd:last-child,
+.athlete-detail-message {
+  margin-bottom: 0;
+}
+
+.athlete-detail-active {
+  color: var(--color-primary);
+}
+
+.athlete-detail-plan-name {
+  font-size: 1rem;
+}

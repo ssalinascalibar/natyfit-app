@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Button, Table } from 'react-bootstrap';
+import { Link } from 'react-router';
 import { useTrainingContext } from '../../context/TrainingContext';
 import AthleteFormModal from './AthleteFormModal';
 import type { Athlete } from './models/athlete';
@@ -55,15 +56,24 @@ const AthletesPage = () => {
                   )}
                 </td>
                 <td>
-                  <Button
-                    variant="outline-light"
-                    className="athletes-page-edit"
-                    type="button"
-                    aria-label={`Editar a ${athlete.firstName} ${athlete.lastName}`}
-                    onClick={() => setAthleteForm({ athlete })}
-                  >
-                    Editar
-                  </Button>
+                  <div className="athletes-page-actions">
+                    <Link
+                      to={`/trainer/athletes/${athlete.id}`}
+                      className="athletes-page-detail-link"
+                      aria-label={`Ver detalle de ${athlete.firstName} ${athlete.lastName}`}
+                    >
+                      Ver detalle
+                    </Link>
+                    <Button
+                      variant="outline-light"
+                      className="athletes-page-edit"
+                      type="button"
+                      aria-label={`Editar a ${athlete.firstName} ${athlete.lastName}`}
+                      onClick={() => setAthleteForm({ athlete })}
+                    >
+                      Editar
+                    </Button>
+                  </div>
                 </td>
               </tr>
             ))}
