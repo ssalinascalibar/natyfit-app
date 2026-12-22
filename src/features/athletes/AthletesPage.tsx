@@ -1,12 +1,13 @@
 import { useState } from 'react';
 import { Button, Table } from 'react-bootstrap';
 import { useTrainingContext } from '../../context/TrainingContext';
-import AthleteCreateModal from './AthleteCreateModal';
+import AthleteFormModal from './AthleteFormModal';
+import type { Athlete } from './models/athlete';
 import './AthletesPage.css';
 
 const AthletesPage = () => {
   const { athletes } = useTrainingContext();
-  const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
+  const [athleteForm, setAthleteForm] = useState<{ athlete?: Athlete } | null>(null);
 
   return (
     <section className="athletes-page">
@@ -16,9 +17,9 @@ const AthletesPage = () => {
         </h1>
         <Button
           variant="primary"
-          className="athlete-create-primary"
+          className="athlete-form-primary"
           type="button"
-          onClick={() => setIsCreateModalOpen(true)}
+          onClick={() => setAthleteForm({})}
         >
           Nuevo deportista
         </Button>
@@ -37,6 +38,7 @@ const AthletesPage = () => {
               <th scope="col">Correo electrónico</th>
               <th scope="col">Teléfono</th>
               <th scope="col">Estado</th>
+              <th scope="col">Acciones</th>
             </tr>
           </thead>
           <tbody>
@@ -52,15 +54,28 @@ const AthletesPage = () => {
                     'Inactivo'
                   )}
                 </td>
+                <td>
+                  <Button
+                    variant="outline-light"
+                    className="athletes-page-edit"
+                    type="button"
+                    aria-label={`Editar a ${athlete.firstName} ${athlete.lastName}`}
+                    onClick={() => setAthleteForm({ athlete })}
+                  >
+                    Editar
+                  </Button>
+                </td>
               </tr>
             ))}
           </tbody>
         </Table>
       )}
-      <AthleteCreateModal
-        show={isCreateModalOpen}
-        onClose={() => setIsCreateModalOpen(false)}
-      />
+      {athleteForm && (
+        <AthleteFormModal
+          athlete={athleteForm.athlete}
+          onClose={() => setAthleteForm(null)}
+        />
+      )}
     </section>
   );
 };

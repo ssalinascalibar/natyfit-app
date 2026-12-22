@@ -1,4 +1,4 @@
-.athlete-create-modal {
+.athlete-form-modal {
   --bs-modal-bg: var(--color-surface);
   --bs-modal-color: var(--color-text);
   --bs-modal-border-color: var(--color-border);
@@ -8,34 +8,43 @@
   --bs-form-invalid-border-color: var(--color-text-secondary);
 }
 
-.athlete-create-form {
+.athlete-form-fields {
   display: flex;
   flex-direction: column;
   min-height: 0;
 }
 
-.athlete-create-form .modal-body {
+.athlete-form-fields .modal-body {
   display: grid;
   gap: 1rem;
 }
 
-.athlete-create-form .form-control {
+.athlete-form-fields .form-control {
   min-height: 2.75rem;
   background-color: var(--color-background);
   color: var(--color-text);
   border-color: var(--color-border);
 }
 
-.athlete-create-form .form-control.is-invalid {
+.athlete-form-fields .form-control.is-invalid {
   border-color: var(--bs-form-invalid-border-color);
 }
 
-.athlete-create-modal .btn,
-.athlete-create-primary {
+.athlete-form-fields .form-switch .form-check-input {
+  background-color: var(--color-background);
+  border-color: var(--color-text-secondary);
+}
+
+.athlete-form-fields .form-switch .form-check-input:checked {
+  border-color: var(--color-primary);
+}
+
+.athlete-form-modal .btn,
+.athlete-form-primary {
   min-height: 2.75rem;
 }
 
-.athlete-create-primary {
+.athlete-form-primary {
   --bs-btn-color: var(--color-background);
   --bs-btn-bg: var(--color-primary);
   --bs-btn-border-color: var(--color-primary);
@@ -49,10 +58,11 @@
   font-weight: 600;
 }
 
-.athlete-create-form .form-control:focus-visible,
-.athlete-create-modal .btn:focus-visible,
-.athlete-create-modal .btn-close:focus-visible,
-.athlete-create-primary:focus-visible {
+.athlete-form-fields .form-control:focus-visible,
+.athlete-form-fields .form-check-input:focus-visible,
+.athlete-form-modal .btn:focus-visible,
+.athlete-form-modal .btn-close:focus-visible,
+.athlete-form-primary:focus-visible {
   outline: 0.125rem solid var(--color-primary);
   outline-offset: 0.125rem;
   box-shadow: none;

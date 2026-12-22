@@ -3,10 +3,10 @@ import type { SubmitEvent } from 'react';
 import { Button, Form, Modal } from 'react-bootstrap';
 import { useTrainingContext } from '../../context/TrainingContext';
 import type { Athlete } from './models/athlete';
-import './AthleteCreateModal.css';
+import './AthleteFormModal.css';
 
-interface AthleteCreateModalProps {
-  show: boolean;
+interface AthleteFormModalProps {
+  athlete?: Athlete;
   onClose: () => void;
 }
 
@@ -21,23 +21,15 @@ const getLocalDate = () => {
   return `${year}-${month}-${day}`;
 };
 
-const AthleteCreateModal = ({ show, onClose }: AthleteCreateModalProps) => {
+const AthleteFormModal = ({ athlete, onClose }: AthleteFormModalProps) => {
   const { athletes, setAthletes } = useTrainingContext();
-  const [firstName, setFirstName] = useState('');
-  const [lastName, setLastName] = useState('');
-  const [email, setEmail] = useState('');
-  const [phone, setPhone] = useState('');
+  const [firstName, setFirstName] = useState(athlete?.firstName ?? '');
+  const [lastName, setLastName] = useState(athlete?.lastName ?? '');
+  const [email, setEmail] = useState(athlete?.email ?? '');
+  const [phone, setPhone] = useState(athlete?.phone ?? '');
+  const [isActive, setIsActive] = useState(athlete?.isActive ?? true);
   const [errors, setErrors] = useState(emptyErrors);
   const emailInput = useRef<HTMLInputElement>(null);
-
-  const closeForm = () => {
-    setFirstName('');
-    setLastName('');
-    setEmail('');
-    setPhone('');
-    setErrors(emptyErrors);
-    onClose();
-  };
 
   const handleSubmit = (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -58,7 +50,9 @@ const AthleteCreateModal = ({ show, onClose }: AthleteCreateModalProps) => {
       nextErrors.email = 'Ingresa el correo electrónico.';
     } else if (!isValidEmail) {
       nextErrors.email = 'Ingresa un correo electrónico válido.';
-    } else if (athletes.some(athlete => athlete.email.trim().toLowerCase() === normalizedEmail)) {
+    } else if (athletes.some(existingAthlete => (
+      existingAthlete.id !== athlete?.id && existingAthlete.email.trim().toLowerCase() === normalizedEmail
+    ))) {
       nextErrors.email = 'Ya existe un deportista con este correo electrónico.';
     }
 
@@ -67,36 +61,49 @@ const AthleteCreateModal = ({ show, onClose }: AthleteCreateModalProps) => {
       return;
     }
 
-    const athlete: Athlete = {
-      id: crypto.randomUUID(),
-      trainerId: '1',
+    const athleteDetails = {
       firstName: trimmedFirstName,
       lastName: trimmedLastName,
       email: trimmedEmail,
       phone: trimmedPhone || undefined,
-      role: 'athlete',
-      isActive: true,
-      createdAt: getLocalDate(),
+      isActive,
     };
 
-    setAthletes(previousAthletes => [...previousAthletes, athlete]);
-    closeForm();
+    if (athlete) {
+      setAthletes(previousAthletes => previousAthletes.map(existingAthlete => (
+        existingAthlete.id === athlete.id ? { ...existingAthlete, ...athleteDetails } : existingAthlete
+      )));
+    } else {
+      const newAthlete: Athlete = {
+        ...athleteDetails,
+        id: crypto.randomUUID(),
+        trainerId: '1',
+        role: 'athlete',
+        createdAt: getLocalDate(),
+      };
+
+      setAthletes(previousAthletes => [...previousAthletes, newAthlete]);
+    }
+
+    onClose();
   };
 
   return (
     <Modal
-      show={show}
-      onHide={closeForm}
-      aria-labelledby="athlete-create-title"
-      className="athlete-create-modal"
+      show
+      onHide={onClose}
+      aria-labelledby="athlete-form-title"
+      className="athlete-form-modal"
       scrollable
     >
       <Modal.Header closeButton closeVariant="white" closeLabel="Cerrar">
-        <Modal.Title as="h2" id="athlete-create-title">Nuevo deportista</Modal.Title>
+        <Modal.Title as="h2" id="athlete-form-title">
+          {athlete ? 'Editar deportista' : 'Nuevo deportista'}
+        </Modal.Title>
       </Modal.Header>
-      <Form id="athlete-create-form" className="athlete-create-form" noValidate onSubmit={handleSubmit}>
+      <Form id="athlete-form" className="athlete-form-fields" noValidate onSubmit={handleSubmit}>
         <Modal.Body>
-          <Form.Group controlId="athlete-create-first-name">
+          <Form.Group controlId="athlete-form-first-name">
             <Form.Label>Nombre</Form.Label>
             <Form.Control
               value={firstName}
@@ -106,13 +113,13 @@ const AthleteCreateModal = ({ show, onClose }: AthleteCreateModalProps) => {
               autoFocus
               isInvalid={Boolean(errors.firstName)}
               aria-invalid={Boolean(errors.firstName)}
-              aria-describedby={errors.firstName ? 'athlete-create-first-name-error' : undefined}
+              aria-describedby={errors.firstName ? 'athlete-form-first-name-error' : undefined}
             />
-            <Form.Control.Feedback type="invalid" id="athlete-create-first-name-error" role="alert">
+            <Form.Control.Feedback type="invalid" id="athlete-form-first-name-error" role="alert">
               {errors.firstName}
             </Form.Control.Feedback>
           </Form.Group>
-          <Form.Group controlId="athlete-create-last-name">
+          <Form.Group controlId="athlete-form-last-name">
             <Form.Label>Apellido</Form.Label>
             <Form.Control
               value={lastName}
@@ -121,13 +128,13 @@ const AthleteCreateModal = ({ show, onClose }: AthleteCreateModalProps) => {
               required
               isInvalid={Boolean(errors.lastName)}
               aria-invalid={Boolean(errors.lastName)}
-              aria-describedby={errors.lastName ? 'athlete-create-last-name-error' : undefined}
+              aria-describedby={errors.lastName ? 'athlete-form-last-name-error' : undefined}
             />
-            <Form.Control.Feedback type="invalid" id="athlete-create-last-name-error" role="alert">
+            <Form.Control.Feedback type="invalid" id="athlete-form-last-name-error" role="alert">
               {errors.lastName}
             </Form.Control.Feedback>
           </Form.Group>
-          <Form.Group controlId="athlete-create-email">
+          <Form.Group controlId="athlete-form-email">
             <Form.Label>Correo electrónico</Form.Label>
             <Form.Control
               ref={emailInput}
@@ -138,13 +145,13 @@ const AthleteCreateModal = ({ show, onClose }: AthleteCreateModalProps) => {
               required
               isInvalid={Boolean(errors.email)}
               aria-invalid={Boolean(errors.email)}
-              aria-describedby={errors.email ? 'athlete-create-email-error' : undefined}
+              aria-describedby={errors.email ? 'athlete-form-email-error' : undefined}
             />
-            <Form.Control.Feedback type="invalid" id="athlete-create-email-error" role="alert">
+            <Form.Control.Feedback type="invalid" id="athlete-form-email-error" role="alert">
               {errors.email}
             </Form.Control.Feedback>
           </Form.Group>
-          <Form.Group controlId="athlete-create-phone">
+          <Form.Group controlId="athlete-form-phone">
             <Form.Label>Teléfono (opcional)</Form.Label>
             <Form.Control
               type="tel"
@@ -153,16 +160,25 @@ const AthleteCreateModal = ({ show, onClose }: AthleteCreateModalProps) => {
               autoComplete="tel"
             />
           </Form.Group>
+          {athlete && (
+            <Form.Check
+              type="switch"
+              id="athlete-form-active"
+              label="Deportista activo"
+              checked={isActive}
+              onChange={event => setIsActive(event.target.checked)}
+            />
+          )}
         </Modal.Body>
       </Form>
       <Modal.Footer>
-        <Button variant="outline-light" type="button" onClick={closeForm}>Cancelar</Button>
-        <Button variant="primary" className="athlete-create-primary" type="submit" form="athlete-create-form">
-          Guardar deportista
+        <Button variant="outline-light" type="button" onClick={onClose}>Cancelar</Button>
+        <Button variant="primary" className="athlete-form-primary" type="submit" form="athlete-form">
+          {athlete ? 'Guardar cambios' : 'Guardar deportista'}
         </Button>
       </Modal.Footer>
     </Modal>
   );
 };
 
-export default AthleteCreateModal;
+export default AthleteFormModal;
