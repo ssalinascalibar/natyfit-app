@@ -4,11 +4,14 @@ import { BrowserRouter } from 'react-router';
 import 'bootstrap/dist/css/bootstrap.min.css'
 import './assets/styles/global.css';
 import App from './App.tsx'
+import TrainingProvider from './context/TrainingProvider';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <BrowserRouter>
-      <App />
+      <TrainingProvider>
+        <App />
+      </TrainingProvider>
     </BrowserRouter>
   </StrictMode>,
 )

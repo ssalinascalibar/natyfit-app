@@ -1,14 +1,13 @@
 import { Card, Col, Row } from 'react-bootstrap';
-import athletesData from '../../data/athletes.json';
+import { useTrainingContext } from '../../context/TrainingContext';
 import exercisesData from '../../data/exercises.json';
 import trainingPlansData from '../../data/training-plans.json';
-import type { Athlete } from '../athletes/models/athlete';
 import type { Exercise } from '../exercises/models/exercise';
 import type { TrainingPlan } from '../training-plans/models/training-plan';
 import './TrainerDashboard.css';
 
 const TrainerDashboard = () => {
-  const athletes: Athlete[] = athletesData;
+  const { athletes } = useTrainingContext();
   const exercises: Exercise[] = exercisesData;
   const trainingPlans = trainingPlansData as TrainingPlan[];
 
