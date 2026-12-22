@@ -1,4 +1,5 @@
 import { Table } from 'react-bootstrap';
+import { Link } from 'react-router';
 import { useTrainingContext } from '../../context/TrainingContext';
 import trainingPlansData from '../../data/training-plans.json';
 import type { TrainingPlan, TrainingPlanStatus } from './models/training-plan';
@@ -18,9 +19,14 @@ const TrainingPlansPage = () => {
 
   return (
     <section className="training-plans-page">
-      <h1 id="training-plans-page-title" className="training-plans-page-title">
-        Planificaciones
-      </h1>
+      <header className="training-plans-page-header">
+        <h1 id="training-plans-page-title" className="training-plans-page-title">
+          Planificaciones
+        </h1>
+        <Link to="new" className="training-plans-page-new">
+          Nueva planificación
+        </Link>
+      </header>
       {trainingPlans.length === 0 ? (
         <p className="training-plans-page-empty">No hay planificaciones registradas.</p>
       ) : (
