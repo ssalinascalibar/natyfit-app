@@ -4,9 +4,34 @@
   font-weight: 700;
 }
 
-.exercises-page-empty {
-  margin: 0;
+.exercises-page-filters {
+  margin-bottom: 1rem;
+}
+
+.exercises-page-filters .form-control,
+.exercises-page-filters .form-select {
+  background-color: var(--color-surface);
+  border-color: var(--color-border);
+  color: var(--color-text);
+}
+
+.exercises-page-filters :is(.form-control, .form-select, .btn) {
+  min-height: 2.75rem;
+}
+
+.exercises-page-filters :is(.form-control, .form-select, .btn):focus-visible {
+  outline: 0.125rem solid var(--color-primary);
+  outline-offset: 0.125rem;
+  box-shadow: none;
+}
+
+.exercises-page-results {
+  margin-bottom: 1rem;
   color: var(--color-text-secondary);
+}
+
+.exercises-page-results p {
+  margin: 0;
 }
 
 .exercises-page .table-responsive {
