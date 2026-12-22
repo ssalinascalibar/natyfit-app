@@ -54,7 +54,8 @@
   margin-top: 1.5rem;
 }
 
-.training-plan-builder-days-header {
+.training-plan-builder-days-header,
+.training-plan-builder-blocks-header {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -80,6 +81,18 @@
 
 .training-plan-builder-days .btn {
   min-height: 2.75rem;
+}
+
+.training-plan-builder-blocks {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.training-plan-builder-blocks-header h4 {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 700;
 }
 
 .training-plan-builder :is(.form-control, .form-select, .training-plan-builder-back, .btn):focus-visible {

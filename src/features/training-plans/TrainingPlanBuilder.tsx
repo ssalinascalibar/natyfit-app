@@ -2,7 +2,10 @@ import { useState } from 'react';
 import { Button, Card, Col, Form, Row } from 'react-bootstrap';
 import { Link } from 'react-router';
 import { useTrainingContext } from '../../context/TrainingContext';
+import type { TrainingBlock } from '../../shared/models/training-block';
 import type { TrainingDay } from '../../shared/models/training-day';
+import TrainingBlockEditor from './TrainingBlockEditor';
+import type { TrainingBlockChanges } from './TrainingBlockEditor';
 import './TrainingPlanBuilder.css';
 
 const TrainingPlanBuilder = () => {
@@ -26,6 +29,29 @@ const TrainingPlanBuilder = () => {
 
   const removeDay = (dayId: string) => {
     setDays(previousDays => previousDays.filter(day => day.id !== dayId));
+  };
+
+  const addBlock = (dayId: string) => {
+    const block: TrainingBlock = { id: crypto.randomUUID(), name: '', exercises: [] };
+
+    setDays(previousDays => previousDays.map(day => (
+      day.id === dayId ? { ...day, blocks: [...day.blocks, block] } : day
+    )));
+  };
+
+  const updateBlock = (dayId: string, blockId: string, changes: TrainingBlockChanges) => {
+    setDays(previousDays => previousDays.map(day => (
+      day.id === dayId ? {
+        ...day,
+        blocks: day.blocks.map(block => block.id === blockId ? { ...block, ...changes } : block),
+      } : day
+    )));
+  };
+
+  const removeBlock = (dayId: string, blockId: string) => {
+    setDays(previousDays => previousDays.map(day => (
+      day.id === dayId ? { ...day, blocks: day.blocks.filter(block => block.id !== blockId) } : day
+    )));
   };
 
   return (
@@ -113,6 +139,28 @@ const TrainingPlanBuilder = () => {
                   <Form.Label>Nombre del día</Form.Label>
                   <Form.Control value={day.name} onChange={event => renameDay(day.id, event.target.value)} />
                 </Form.Group>
+                <section className="training-plan-builder-blocks" aria-labelledby={`training-plan-day-${day.id}-blocks`}>
+                  <header className="training-plan-builder-blocks-header">
+                    <h4 id={`training-plan-day-${day.id}-blocks`}>Bloques de entrenamiento</h4>
+                    <Button
+                      type="button"
+                      variant="outline-light"
+                      aria-label={`Agregar bloque al día ${index + 1}`}
+                      onClick={() => addBlock(day.id)}
+                    >
+                      Agregar bloque
+                    </Button>
+                  </header>
+                  {day.blocks.map((block, blockIndex) => (
+                    <TrainingBlockEditor
+                      key={block.id}
+                      block={block}
+                      position={blockIndex + 1}
+                      onChange={changes => updateBlock(day.id, block.id, changes)}
+                      onRemove={() => removeBlock(day.id, block.id)}
+                    />
+                  ))}
+                </section>
               </Card.Body>
             </Card>
           ))}
