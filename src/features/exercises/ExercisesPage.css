@@ -24,11 +24,13 @@
   color: var(--color-text);
 }
 
-.exercises-page-filters :is(.form-control, .form-select, .btn) {
+.exercises-page-filters :is(.form-control, .form-select, .btn),
+.exercises-page-edit {
   min-height: 2.75rem;
 }
 
-.exercises-page-filters :is(.form-control, .form-select, .btn):focus-visible {
+.exercises-page-filters :is(.form-control, .form-select, .btn):focus-visible,
+.exercises-page-edit:focus-visible {
   outline: 0.125rem solid var(--color-primary);
   outline-offset: 0.125rem;
   box-shadow: none;

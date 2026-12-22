@@ -2,11 +2,12 @@ import { useState } from 'react';
 import { Button, Col, Form, Row, Table } from 'react-bootstrap';
 import { useTrainingContext } from '../../context/TrainingContext';
 import ExerciseFormModal from './ExerciseFormModal';
+import type { Exercise } from './models/exercise';
 import './ExercisesPage.css';
 
 const ExercisesPage = () => {
   const { exercises } = useTrainingContext();
-  const [isFormOpen, setIsFormOpen] = useState(false);
+  const [exerciseForm, setExerciseForm] = useState<{ exercise?: Exercise } | null>(null);
   const [search, setSearch] = useState('');
   const [muscleGroup, setMuscleGroup] = useState('');
   const [status, setStatus] = useState('all');
@@ -29,9 +30,19 @@ const ExercisesPage = () => {
     setStatus('all');
   };
 
-  const handleExerciseCreated = () => {
-    clearFilters();
-    setIsFormOpen(false);
+  const handleExerciseSaved = (savedMuscleGroup: string | undefined) => {
+    const editedExercise = exerciseForm?.exercise;
+
+    if (!editedExercise) {
+      clearFilters();
+    } else if (
+      muscleGroup !== '' && savedMuscleGroup !== muscleGroup &&
+      !exercises.some(exercise => exercise.id !== editedExercise.id && exercise.muscleGroup?.trim() === muscleGroup)
+    ) {
+      setMuscleGroup('');
+    }
+
+    setExerciseForm(null);
   };
 
   return (
@@ -44,7 +55,7 @@ const ExercisesPage = () => {
           variant="primary"
           className="exercise-form-primary"
           type="button"
-          onClick={() => setIsFormOpen(true)}
+          onClick={() => setExerciseForm({})}
         >
           Nuevo ejercicio
         </Button>
@@ -95,6 +106,7 @@ const ExercisesPage = () => {
               <th scope="col">Nombre</th>
               <th scope="col">Grupo muscular</th>
               <th scope="col">Estado</th>
+              <th scope="col">Acciones</th>
             </tr>
           </thead>
           <tbody>
@@ -105,16 +117,27 @@ const ExercisesPage = () => {
                 <td className={exercise.isActive ? 'exercises-page-status-active' : undefined}>
                   {exercise.isActive ? 'Activo' : 'Inactivo'}
                 </td>
+                <td>
+                  <Button
+                    variant="outline-light"
+                    className="exercises-page-edit"
+                    type="button"
+                    aria-label={`Editar ${exercise.name}`}
+                    onClick={() => setExerciseForm({ exercise })}
+                  >
+                    Editar
+                  </Button>
+                </td>
               </tr>
             ))}
           </tbody>
         </Table>
       )}
-      {isFormOpen && (
+      {exerciseForm && (
         <ExerciseFormModal
-          muscleGroups={muscleGroups}
-          onClose={() => setIsFormOpen(false)}
-          onCreated={handleExerciseCreated}
+          exercise={exerciseForm.exercise}
+          onClose={() => setExerciseForm(null)}
+          onSaved={handleExerciseSaved}
         />
       )}
     </section>

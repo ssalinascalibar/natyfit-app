@@ -21,15 +21,24 @@
   gap: 1rem;
 }
 
-.exercise-form-fields .form-control {
+.exercise-form-fields :is(.form-control, .form-select) {
   min-height: 2.75rem;
   background-color: var(--color-background);
   color: var(--color-text);
   border-color: var(--color-border);
 }
 
-.exercise-form-fields .form-control.is-invalid {
+.exercise-form-fields :is(.form-control, .form-select).is-invalid {
   border-color: var(--bs-form-invalid-border-color);
+}
+
+.exercise-form-fields .form-switch .form-check-input {
+  background-color: var(--color-background);
+  border-color: var(--color-text-secondary);
+}
+
+.exercise-form-fields .form-switch .form-check-input:checked {
+  border-color: var(--color-primary);
 }
 
 .exercise-form-modal .btn,
@@ -51,7 +60,7 @@
   font-weight: 600;
 }
 
-.exercise-form-fields .form-control:focus-visible,
+.exercise-form-fields :is(.form-control, .form-select, .form-check-input):focus-visible,
 .exercise-form-modal .btn:focus-visible,
 .exercise-form-modal .btn-close:focus-visible,
 .exercise-form-primary:focus-visible {
