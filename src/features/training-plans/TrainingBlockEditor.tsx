@@ -5,6 +5,8 @@ import type { TrainingBlock } from '../../shared/models/training-block';
 import type { TrainingExercise } from '../../shared/models/training-exercise';
 import ExerciseFormModal from '../exercises/ExerciseFormModal';
 import ExerciseSelectorModal from '../exercises/ExerciseSelectorModal';
+import { moveItem } from './moveItem';
+import type { MoveDirection } from './moveItem';
 import TrainingExerciseEditor from './TrainingExerciseEditor';
 import type { TrainingExerciseChanges } from './TrainingExerciseEditor';
 import './TrainingBlockEditor.css';
@@ -16,11 +18,20 @@ export type TrainingBlockChanges = Partial<Pick<
 interface TrainingBlockEditorProps {
   block: TrainingBlock;
   position: number;
+  itemCount: number;
+  onMove: (direction: MoveDirection) => void;
   onChange: (changes: TrainingBlockChanges) => void;
   onRemove: () => void;
 }
 
-const TrainingBlockEditor = ({ block, position, onChange, onRemove }: TrainingBlockEditorProps) => {
+const TrainingBlockEditor = ({
+  block,
+  position,
+  itemCount,
+  onMove,
+  onChange,
+  onRemove,
+}: TrainingBlockEditorProps) => {
   const { exercises } = useTrainingContext();
   const [exerciseModal, setExerciseModal] = useState<'selector' | 'create' | null>(null);
   const fieldId = `training-block-${block.id}`;
@@ -33,6 +44,10 @@ const TrainingBlockEditor = ({ block, position, onChange, onRemove }: TrainingBl
 
   const removeExercise = (assignmentId: string) => {
     onChange({ exercises: block.exercises.filter(assignment => assignment.id !== assignmentId) });
+  };
+
+  const reorderExercise = (assignmentId: string, direction: MoveDirection) => {
+    onChange({ exercises: moveItem(block.exercises, assignmentId, direction) });
   };
 
   const updateExercise = (assignmentId: string, changes: TrainingExerciseChanges) => {
@@ -64,14 +79,34 @@ const TrainingBlockEditor = ({ block, position, onChange, onRemove }: TrainingBl
     <section className="training-block-editor" aria-labelledby={`${fieldId}-title`}>
       <header className="training-block-editor-header">
         <h5 id={`${fieldId}-title`}>Bloque {position}</h5>
-        <Button
-          type="button"
-          variant="outline-light"
-          aria-label={`Eliminar bloque ${position}`}
-          onClick={onRemove}
-        >
-          Eliminar bloque
-        </Button>
+        <div className="d-flex flex-wrap gap-2">
+          <Button
+            type="button"
+            variant="outline-light"
+            aria-label={`Subir bloque ${position}`}
+            disabled={position === 1}
+            onClick={() => onMove('up')}
+          >
+            Subir
+          </Button>
+          <Button
+            type="button"
+            variant="outline-light"
+            aria-label={`Bajar bloque ${position}`}
+            disabled={position === itemCount}
+            onClick={() => onMove('down')}
+          >
+            Bajar
+          </Button>
+          <Button
+            type="button"
+            variant="outline-light"
+            aria-label={`Eliminar bloque ${position}`}
+            onClick={onRemove}
+          >
+            Eliminar bloque
+          </Button>
+        </div>
       </header>
       <Row className="g-3">
         <Col xs={12}>
@@ -132,6 +167,8 @@ const TrainingBlockEditor = ({ block, position, onChange, onRemove }: TrainingBl
               assignment={assignment}
               exerciseDetails={exercises.find(exercise => exercise.id === assignment.exerciseId)}
               position={index + 1}
+              itemCount={block.exercises.length}
+              onMove={direction => reorderExercise(assignment.id, direction)}
               onChange={changes => updateExercise(assignment.id, changes)}
               onRemove={() => removeExercise(assignment.id)}
             />

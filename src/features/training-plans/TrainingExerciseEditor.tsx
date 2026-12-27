@@ -1,6 +1,7 @@
 import { Button, Col, Form, Row } from 'react-bootstrap';
 import type { TrainingExercise } from '../../shared/models/training-exercise';
 import type { Exercise } from '../exercises/models/exercise';
+import type { MoveDirection } from './moveItem';
 import './TrainingExerciseEditor.css';
 
 type NumericExerciseField = 'sets' | 'reps' | 'weight' | 'durationSeconds' | 'restSeconds';
@@ -11,6 +12,8 @@ interface TrainingExerciseEditorProps {
   assignment: TrainingExercise;
   exerciseDetails?: Exercise;
   position: number;
+  itemCount: number;
+  onMove: (direction: MoveDirection) => void;
   onChange: (changes: TrainingExerciseChanges) => void;
   onRemove: () => void;
 }
@@ -27,6 +30,8 @@ const TrainingExerciseEditor = ({
   assignment,
   exerciseDetails,
   position,
+  itemCount,
+  onMove,
   onChange,
   onRemove,
 }: TrainingExerciseEditorProps) => {
@@ -55,18 +60,38 @@ const TrainingExerciseEditor = ({
     <li className="training-exercise-editor">
       <header className="training-exercise-editor-header">
         <span>
-          <strong>{name}</strong>
+          <strong>{position}. {name}</strong>
           {exerciseDetails && !exerciseDetails.isActive && ' (Inactivo)'}
           {exerciseDetails && <small>{exerciseDetails.muscleGroup || 'Sin grupo muscular'}</small>}
         </span>
-        <Button
-          type="button"
-          variant="outline-light"
-          aria-label={`Eliminar ejercicio ${position}: ${name}`}
-          onClick={onRemove}
-        >
-          Eliminar
-        </Button>
+        <div className="d-flex flex-wrap gap-2">
+          <Button
+            type="button"
+            variant="outline-light"
+            aria-label={`Subir ejercicio ${position}`}
+            disabled={position === 1}
+            onClick={() => onMove('up')}
+          >
+            Subir
+          </Button>
+          <Button
+            type="button"
+            variant="outline-light"
+            aria-label={`Bajar ejercicio ${position}`}
+            disabled={position === itemCount}
+            onClick={() => onMove('down')}
+          >
+            Bajar
+          </Button>
+          <Button
+            type="button"
+            variant="outline-light"
+            aria-label={`Eliminar ejercicio ${position}: ${name}`}
+            onClick={onRemove}
+          >
+            Eliminar
+          </Button>
+        </div>
       </header>
       <fieldset>
         <legend className="visually-hidden">

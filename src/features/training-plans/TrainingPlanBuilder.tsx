@@ -4,6 +4,8 @@ import { Link } from 'react-router';
 import { useTrainingContext } from '../../context/TrainingContext';
 import type { TrainingBlock } from '../../shared/models/training-block';
 import type { TrainingDay } from '../../shared/models/training-day';
+import { moveItem } from './moveItem';
+import type { MoveDirection } from './moveItem';
 import TrainingBlockEditor from './TrainingBlockEditor';
 import type { TrainingBlockChanges } from './TrainingBlockEditor';
 import './TrainingPlanBuilder.css';
@@ -31,6 +33,10 @@ const TrainingPlanBuilder = () => {
     setDays(previousDays => previousDays.filter(day => day.id !== dayId));
   };
 
+  const reorderDay = (dayId: string, direction: MoveDirection) => {
+    setDays(previousDays => moveItem(previousDays, dayId, direction));
+  };
+
   const addBlock = (dayId: string) => {
     const block: TrainingBlock = { id: crypto.randomUUID(), name: '', exercises: [] };
 
@@ -51,6 +57,12 @@ const TrainingPlanBuilder = () => {
   const removeBlock = (dayId: string, blockId: string) => {
     setDays(previousDays => previousDays.map(day => (
       day.id === dayId ? { ...day, blocks: day.blocks.filter(block => block.id !== blockId) } : day
+    )));
+  };
+
+  const reorderBlock = (dayId: string, blockId: string, direction: MoveDirection) => {
+    setDays(previousDays => previousDays.map(day => (
+      day.id === dayId ? { ...day, blocks: moveItem(day.blocks, blockId, direction) } : day
     )));
   };
 
@@ -126,14 +138,34 @@ const TrainingPlanBuilder = () => {
                   <Card.Title as="h3" id={`training-plan-day-${day.id}-title`}>
                     Día {index + 1}
                   </Card.Title>
-                  <Button
-                    type="button"
-                    variant="outline-light"
-                    aria-label={`Eliminar día ${index + 1}`}
-                    onClick={() => removeDay(day.id)}
-                  >
-                    Eliminar día
-                  </Button>
+                  <div className="d-flex flex-wrap gap-2">
+                    <Button
+                      type="button"
+                      variant="outline-light"
+                      aria-label={`Subir día ${index + 1}`}
+                      disabled={index === 0}
+                      onClick={() => reorderDay(day.id, 'up')}
+                    >
+                      Subir
+                    </Button>
+                    <Button
+                      type="button"
+                      variant="outline-light"
+                      aria-label={`Bajar día ${index + 1}`}
+                      disabled={index === days.length - 1}
+                      onClick={() => reorderDay(day.id, 'down')}
+                    >
+                      Bajar
+                    </Button>
+                    <Button
+                      type="button"
+                      variant="outline-light"
+                      aria-label={`Eliminar día ${index + 1}`}
+                      onClick={() => removeDay(day.id)}
+                    >
+                      Eliminar día
+                    </Button>
+                  </div>
                 </header>
                 <Form.Group controlId={`training-plan-day-${day.id}-name`}>
                   <Form.Label>Nombre del día</Form.Label>
@@ -156,6 +188,8 @@ const TrainingPlanBuilder = () => {
                       key={block.id}
                       block={block}
                       position={blockIndex + 1}
+                      itemCount={day.blocks.length}
+                      onMove={direction => reorderBlock(day.id, block.id, direction)}
                       onChange={changes => updateBlock(day.id, block.id, changes)}
                       onRemove={() => removeBlock(day.id, block.id)}
                     />
