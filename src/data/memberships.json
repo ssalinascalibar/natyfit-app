@@ -1,0 +1,22 @@
+[
+  {
+    "id": "1",
+    "trainerId": "1",
+    "athleteId": "1",
+    "startDate": "2026-11-27",
+    "endDate": "2026-12-26",
+    "status": "expired",
+    "createdAt": "2026-12-06",
+    "updatedAt": "2026-12-27"
+  },
+  {
+    "id": "2",
+    "trainerId": "1",
+    "athleteId": "1",
+    "startDate": "2026-12-27",
+    "endDate": "2027-01-26",
+    "status": "active",
+    "createdAt": "2026-12-27",
+    "updatedAt": "2026-12-27"
+  }
+]
