@@ -45,8 +45,27 @@
   color: var(--color-text-secondary);
 }
 
-.training-days-editor .card-body > header {
-  margin-bottom: 0.75rem;
+.training-editor-panel {
+  padding-top: 0.75rem;
+}
+
+.training-days-editor .training-editor-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  max-width: 100%;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.training-editor-toggle-indicator {
+  flex: 0 0 1rem;
+  text-align: center;
+  font-weight: 700;
+}
+
+.training-editor-summary {
+  display: block;
 }
 
 .training-days-editor .btn {

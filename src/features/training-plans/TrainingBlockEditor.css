@@ -10,6 +10,9 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
+}
+
+.training-block-editor section > .training-block-editor-header {
   margin-bottom: 0.75rem;
 }
 
