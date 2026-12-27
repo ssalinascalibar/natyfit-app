@@ -1,0 +1,40 @@
+.memberships-title {
+  margin: 0 0 1.5rem;
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.memberships-empty {
+  color: var(--color-text-secondary);
+}
+
+.memberships-page .table-responsive {
+  border: 0.0625rem solid var(--color-border);
+  border-radius: 0.75rem;
+}
+
+.memberships-table {
+  --bs-table-color: var(--color-text);
+  --bs-table-bg: var(--color-surface);
+  --bs-table-border-color: var(--color-border);
+
+  margin: 0;
+  vertical-align: middle;
+}
+
+.memberships-table thead th {
+  color: var(--color-text-secondary);
+}
+
+.memberships-table time {
+  white-space: nowrap;
+}
+
+.memberships-table tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.memberships-table td.memberships-active {
+  color: var(--color-primary);
+  font-weight: 600;
+}

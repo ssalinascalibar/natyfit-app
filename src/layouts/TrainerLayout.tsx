@@ -72,9 +72,13 @@ const TrainerLayout = () => {
                 </NavLink>
               </li>
               <li>
-                <button type="button" className="trainer-navigation-link" disabled>
+                <NavLink
+                  to="/trainer/memberships"
+                  className="trainer-navigation-link"
+                  onClick={() => setIsMenuOpen(false)}
+                >
                   Membresías
-                </button>
+                </NavLink>
               </li>
             </ul>
           </nav>

@@ -7,6 +7,7 @@ import AthleteDashboard from './features/athletes/AthleteDashboard'
 import AthleteDetail from './features/athletes/AthleteDetail'
 import AthletesPage from './features/athletes/AthletesPage'
 import ExercisesPage from './features/exercises/ExercisesPage'
+import MembershipsPage from './features/memberships/MembershipsPage'
 import TrainerDashboard from './features/trainers/TrainerDashboard'
 import TrainingPlanBuilder from './features/training-plans/TrainingPlanBuilder'
 import TrainingPlanDetail from './features/training-plans/TrainingPlanDetail'
@@ -33,6 +34,7 @@ const App = () => {
             <Route path="athletes" element={<AthletesPage />} />
             <Route path="athletes/:athleteId" element={<AthleteDetail />} />
             <Route path="exercises" element={<ExercisesPage />} />
+            <Route path="memberships" element={<MembershipsPage />} />
             <Route path="training-templates" element={<TrainingTemplatesPage />} />
             <Route path="training-templates/new" element={<TrainingTemplateBuilder />} />
             <Route path="training-templates/:templateId" element={<TrainingTemplateDetail />} />
