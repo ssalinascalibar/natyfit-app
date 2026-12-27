@@ -19,7 +19,15 @@ const AthleteDetail = () => {
       </Link>
       {athlete ? (
         <>
-          <h1 className="athlete-detail-title">{athlete.firstName} {athlete.lastName}</h1>
+          <header className="d-flex flex-wrap align-items-center justify-content-between gap-2">
+            <h1 className="athlete-detail-title">{athlete.firstName} {athlete.lastName}</h1>
+            <Link
+              to={`/trainer/training-plans/new?athleteId=${encodeURIComponent(athlete.id)}`}
+              className="btn btn-outline-light"
+            >
+              Nueva planificación
+            </Link>
+          </header>
           <Card as="section" className="athlete-detail-card">
             <Card.Body>
               <Card.Title as="h2">Datos del deportista</Card.Title>

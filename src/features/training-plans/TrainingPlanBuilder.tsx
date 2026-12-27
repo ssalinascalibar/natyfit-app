@@ -12,6 +12,7 @@ import './TrainingPlanBuilder.css';
 interface TrainingPlanFormProps {
   plan?: TrainingPlan;
   template?: TrainingTemplate;
+  initialAthleteId?: string;
 }
 
 const copyTrainingDays = (days: TrainingDay[]): TrainingDay[] => (
@@ -29,11 +30,11 @@ const copyTrainingDays = (days: TrainingDay[]): TrainingDay[] => (
   }))
 );
 
-const TrainingPlanForm = ({ plan, template }: TrainingPlanFormProps) => {
+const TrainingPlanForm = ({ plan, template, initialAthleteId }: TrainingPlanFormProps) => {
   const { athletes, setTrainingPlans } = useTrainingContext();
   const navigate = useNavigate();
   const [name, setName] = useState(plan?.name ?? template?.name ?? '');
-  const [athleteId, setAthleteId] = useState('');
+  const [athleteId, setAthleteId] = useState<string | null>(plan?.athleteId ?? initialAthleteId ?? null);
   const [description, setDescription] = useState(plan?.description ?? template?.description ?? '');
   const [days, setDays] = useState<TrainingDay[]>(() => {
     if (template) return copyTrainingDays(template.days);
@@ -42,19 +43,25 @@ const TrainingPlanForm = ({ plan, template }: TrainingPlanFormProps) => {
   });
   const [hasSubmitted, setHasSubmitted] = useState(false);
   const trimmedName = name.trim();
-  const associatedAthleteId = plan?.athleteId ?? athleteId;
-  const selectedAthlete = associatedAthleteId
-    ? athletes.find(athlete => athlete.id === associatedAthleteId)
+  const selectedAthlete = athleteId
+    ? athletes.find(athlete => athlete.id === athleteId)
     : undefined;
   const invalidName = hasSubmitted && !trimmedName;
-  const invalidAthlete = hasSubmitted && !selectedAthlete;
+  let athleteError = '';
+  if (!selectedAthlete) {
+    if (athleteId !== null) {
+      athleteError = 'El deportista indicado no está disponible. Selecciona un deportista de la lista.';
+    } else if (hasSubmitted) {
+      athleteError = 'Selecciona un deportista.';
+    }
+  }
 
   const handleSubmit = (event: SubmitEvent<HTMLFormElement>) => {
     if (event.target !== event.currentTarget) return;
 
     event.preventDefault();
     setHasSubmitted(true);
-    if (!trimmedName) return;
+    if (!trimmedName || !selectedAthlete) return;
 
     const today = new Date();
     const year = today.getFullYear();
@@ -62,6 +69,7 @@ const TrainingPlanForm = ({ plan, template }: TrainingPlanFormProps) => {
     const day = String(today.getDate()).padStart(2, '0');
     const date = `${year}-${month}-${day}`;
     const changes = {
+      athleteId: selectedAthlete.id,
       name: trimmedName,
       description,
       days,
@@ -75,13 +83,10 @@ const TrainingPlanForm = ({ plan, template }: TrainingPlanFormProps) => {
           : existingPlan
       )));
     } else {
-      if (!selectedAthlete) return;
-
       const draft: TrainingPlan = {
         ...changes,
         id: crypto.randomUUID(),
         trainerId: selectedAthlete.trainerId,
-        athleteId: selectedAthlete.id,
         status: 'draft',
         createdAt: date,
       };
@@ -136,39 +141,28 @@ const TrainingPlanForm = ({ plan, template }: TrainingPlanFormProps) => {
               <Col xs={12} md={6}>
                 <Form.Group controlId="training-plan-builder-athlete">
                   <Form.Label>Deportista</Form.Label>
-                  {plan ? (
-                    <Form.Control
-                      value={selectedAthlete
-                        ? `${selectedAthlete.firstName} ${selectedAthlete.lastName}`
-                        : 'Deportista no encontrado'}
-                      readOnly
-                    />
-                  ) : (
-                    <>
-                      <Form.Select
-                        name="athleteId"
-                        value={athleteId}
-                        onChange={event => setAthleteId(event.target.value)}
-                        required
-                        isInvalid={invalidAthlete}
-                        aria-invalid={invalidAthlete}
-                        aria-describedby={invalidAthlete ? 'training-plan-builder-athlete-error' : undefined}
-                      >
-                        <option value="">
-                          {athletes.length === 0 ? 'No hay deportistas registrados' : 'Selecciona un deportista'}
-                        </option>
-                        {athletes.map(athlete => (
-                          <option key={athlete.id} value={athlete.id}>
-                            {`${athlete.firstName} ${athlete.lastName}${athlete.isActive ? '' : ' (Inactivo)'}`}
-                          </option>
-                        ))}
-                      </Form.Select>
-                      {invalidAthlete && (
-                        <Form.Control.Feedback type="invalid" id="training-plan-builder-athlete-error" role="alert">
-                          {athleteId ? 'El deportista seleccionado ya no está disponible.' : 'Selecciona un deportista.'}
-                        </Form.Control.Feedback>
-                      )}
-                    </>
+                  <Form.Select
+                    name="athleteId"
+                    value={selectedAthlete?.id ?? ''}
+                    onChange={event => setAthleteId(event.target.value || null)}
+                    required
+                    isInvalid={Boolean(athleteError)}
+                    aria-invalid={Boolean(athleteError)}
+                    aria-describedby={athleteError ? 'training-plan-builder-athlete-error' : undefined}
+                  >
+                    <option value="">
+                      {athletes.length === 0 ? 'No hay deportistas registrados' : 'Selecciona un deportista'}
+                    </option>
+                    {athletes.map(athlete => (
+                      <option key={athlete.id} value={athlete.id}>
+                        {`${athlete.firstName} ${athlete.lastName}${athlete.isActive ? '' : ' (Inactivo)'}`}
+                      </option>
+                    ))}
+                  </Form.Select>
+                  {athleteError && (
+                    <Form.Control.Feedback type="invalid" id="training-plan-builder-athlete-error" role="alert">
+                      {athleteError}
+                    </Form.Control.Feedback>
                   )}
                 </Form.Group>
               </Col>
@@ -204,12 +198,11 @@ const TrainingPlanBuilder = () => {
 
   if (planId === undefined) {
     const templateId = searchParams.get('templateId');
-
-    if (templateId === null) return <TrainingPlanForm key="new" />;
+    const initialAthleteId = searchParams.get('athleteId') ?? undefined;
 
     const template = trainingTemplates.find(template => template.id === templateId);
 
-    if (!template) {
+    if (templateId !== null && !template) {
       return (
         <section className="training-plan-builder">
           <header className="training-plan-builder-header">
@@ -222,7 +215,13 @@ const TrainingPlanBuilder = () => {
       );
     }
 
-    return <TrainingPlanForm key={`new-template-${template.id}`} template={template} />;
+    return (
+      <TrainingPlanForm
+        key={`new-${JSON.stringify([templateId, initialAthleteId])}`}
+        template={template}
+        initialAthleteId={initialAthleteId}
+      />
+    );
   }
 
   const plan = trainingPlans.find(plan => plan.id === planId);
