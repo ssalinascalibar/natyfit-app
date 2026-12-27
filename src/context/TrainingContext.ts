@@ -3,6 +3,7 @@ import type { Dispatch, SetStateAction } from 'react';
 import type { Athlete } from '../features/athletes/models/athlete';
 import type { Exercise } from '../features/exercises/models/exercise';
 import type { TrainingPlan } from '../features/training-plans/models/training-plan';
+import type { TrainingTemplate } from '../features/training-templates/models/training-template';
 
 interface TrainingContextValue {
   athletes: Athlete[];
@@ -11,6 +12,8 @@ interface TrainingContextValue {
   setExercises: Dispatch<SetStateAction<Exercise[]>>;
   trainingPlans: TrainingPlan[];
   setTrainingPlans: Dispatch<SetStateAction<TrainingPlan[]>>;
+  trainingTemplates: TrainingTemplate[];
+  setTrainingTemplates: Dispatch<SetStateAction<TrainingTemplate[]>>;
 }
 
 export const TrainingContext = createContext<TrainingContextValue | undefined>(undefined);

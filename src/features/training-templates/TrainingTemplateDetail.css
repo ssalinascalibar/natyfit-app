@@ -1,0 +1,44 @@
+.training-template-detail {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.training-template-back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  margin-bottom: 0.5rem;
+  color: var(--color-primary);
+  text-underline-offset: 0.2em;
+}
+
+.training-template-back:hover {
+  color: var(--color-text);
+}
+
+.training-template-back:focus-visible {
+  outline: 0.125rem solid var(--color-primary);
+  outline-offset: 0.125rem;
+}
+
+.training-template-title {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.training-template-description {
+  margin: 0.5rem 0 0;
+  color: var(--color-text-secondary);
+}
+
+.training-template-days-title {
+  margin-bottom: 1rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.training-template-days {
+  display: grid;
+  gap: 1rem;
+}

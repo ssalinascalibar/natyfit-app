@@ -54,9 +54,13 @@ const TrainerLayout = () => {
                 </NavLink>
               </li>
               <li>
-                <button type="button" className="trainer-navigation-link" disabled>
+                <NavLink
+                  to="/trainer/training-templates"
+                  className="trainer-navigation-link"
+                  onClick={() => setIsMenuOpen(false)}
+                >
                   Plantillas
-                </button>
+                </NavLink>
               </li>
               <li>
                 <NavLink
