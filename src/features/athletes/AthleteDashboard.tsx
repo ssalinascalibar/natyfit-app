@@ -1,14 +1,10 @@
+import { useTrainingContext } from '../../context/TrainingContext';
 import TrainingPlanCard from './TrainingPlanCard';
-import athletesData from '../../data/athletes.json';
-import trainingPlansData from '../../data/training-plans.json';
-import type { Athlete } from './models/athlete';
-import type { TrainingPlan } from '../training-plans/models/training-plan';
 import './AthleteDashboard.css';
 
 const AthleteDashboard = () => {
-  const athletes: Athlete[] = athletesData;
+  const { athletes, trainingPlans } = useTrainingContext();
   const athlete = athletes[0];
-  const trainingPlans = trainingPlansData as TrainingPlan[];
 
   if (!athlete) {
     return <p>No se encontró al deportista.</p>;
@@ -27,7 +23,9 @@ const AthleteDashboard = () => {
         Bienvenido a tu espacio de entrenamiento
       </p>
       <h2 className="athlete-dashboard-title">Mi entrenamiento</h2>
-      {activePlan ? (
+      {!athlete.isActive ? (
+        <p>Tu cuenta no está habilitada para consultar entrenamientos.</p>
+      ) : activePlan ? (
         <TrainingPlanCard plan={activePlan} />
       ) : (
         <p>No tienes una planificación activa</p>

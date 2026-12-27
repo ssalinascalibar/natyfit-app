@@ -1,27 +1,36 @@
 import { useState } from 'react';
 import { Col, Row } from 'react-bootstrap';
 import { Link, useParams } from 'react-router';
-import exercisesData from '../../data/exercises.json';
-import trainingPlansData from '../../data/training-plans.json';
-import type { Exercise } from '../exercises/models/exercise';
-import type { TrainingPlan } from './models/training-plan';
+import { useTrainingContext } from '../../context/TrainingContext';
 import TrainingDayCard from './TrainingDayCard';
 import './TrainingPlanDetail.css';
 
 const TrainingPlanDetail = () => {
   const { planId } = useParams();
   const [selectedDayId, setSelectedDayId] = useState<string | undefined>();
-  const exercises: Exercise[] = exercisesData;
-  const trainingPlans = trainingPlansData as TrainingPlan[];
-  const plan = trainingPlans.find(plan => plan.id === planId);
+  const { athletes, trainingPlans, exercises } = useTrainingContext();
+  const athlete = athletes[0];
+  const plan = athlete?.isActive
+    ? trainingPlans.find(plan => plan.id === planId && plan.athleteId === athlete.id)
+    : undefined;
 
-  if (!plan) {
+  if (plan?.status !== 'active') {
+    let message = 'No se encontró una planificación asociada a tu cuenta con ese identificador.';
+
+    if (!athlete) {
+      message = 'No se encontró al deportista.';
+    } else if (!athlete.isActive) {
+      message = 'Tu cuenta no está habilitada para consultar entrenamientos.';
+    } else if (plan) {
+      message = 'Esta planificación no está activa.';
+    }
+
     return (
       <section className="training-plan-detail">
         <Link to="/" className="training-plan-detail-back">
           ← Volver a mi entrenamiento
         </Link>
-        <p>No se encontró la planificación</p>
+        <p>{message}</p>
       </section>
     );
   }
