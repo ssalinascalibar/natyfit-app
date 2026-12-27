@@ -4,6 +4,8 @@ import { useTrainingContext } from '../../context/TrainingContext';
 import type { TrainingBlock } from '../../shared/models/training-block';
 import type { TrainingExercise } from '../../shared/models/training-exercise';
 import ExerciseSelectorModal from '../exercises/ExerciseSelectorModal';
+import TrainingExerciseEditor from './TrainingExerciseEditor';
+import type { TrainingExerciseChanges } from './TrainingExerciseEditor';
 import './TrainingBlockEditor.css';
 
 export type TrainingBlockChanges = Partial<Pick<
@@ -30,6 +32,14 @@ const TrainingBlockEditor = ({ block, position, onChange, onRemove }: TrainingBl
 
   const removeExercise = (assignmentId: string) => {
     onChange({ exercises: block.exercises.filter(assignment => assignment.id !== assignmentId) });
+  };
+
+  const updateExercise = (assignmentId: string, changes: TrainingExerciseChanges) => {
+    onChange({
+      exercises: block.exercises.map(assignment => (
+        assignment.id === assignmentId ? { ...assignment, ...changes } : assignment
+      )),
+    });
   };
 
   const updateBlockNumber = (
@@ -115,28 +125,16 @@ const TrainingBlockEditor = ({ block, position, onChange, onRemove }: TrainingBl
           </Button>
         </header>
         <ul className="list-unstyled mb-0">
-          {block.exercises.map((assignment, index) => {
-            const exercise = exercises.find(item => item.id === assignment.exerciseId);
-            const name = exercise?.name ?? 'Ejercicio no encontrado';
-
-            return (
-              <li key={assignment.id} className="training-block-editor-exercise">
-                <span>
-                  <strong>{name}</strong>
-                  {exercise && !exercise.isActive && ' (Inactivo)'}
-                  {exercise && <small>{exercise.muscleGroup || 'Sin grupo muscular'}</small>}
-                </span>
-                <Button
-                  type="button"
-                  variant="outline-light"
-                  aria-label={`Eliminar ejercicio ${index + 1}: ${name}`}
-                  onClick={() => removeExercise(assignment.id)}
-                >
-                  Eliminar
-                </Button>
-              </li>
-            );
-          })}
+          {block.exercises.map((assignment, index) => (
+            <TrainingExerciseEditor
+              key={assignment.id}
+              assignment={assignment}
+              exerciseDetails={exercises.find(exercise => exercise.id === assignment.exerciseId)}
+              position={index + 1}
+              onChange={changes => updateExercise(assignment.id, changes)}
+              onRemove={() => removeExercise(assignment.id)}
+            />
+          ))}
         </ul>
       </section>
       {showSelector && (
