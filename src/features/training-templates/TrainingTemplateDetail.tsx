@@ -21,9 +21,17 @@ const TrainingTemplateDetail = () => {
           <p className="training-template-description">{template.description}</p>
         )}
         {template && (
-          <Link to="edit" className="btn btn-outline-light mt-3">
-            Editar plantilla
-          </Link>
+          <div className="d-flex flex-wrap gap-2 mt-3">
+            <Link to="edit" className="btn btn-outline-light">
+              Editar plantilla
+            </Link>
+            <Link
+              to={`/trainer/training-plans/new?templateId=${encodeURIComponent(template.id)}`}
+              className="btn btn-outline-light"
+            >
+              Crear planificación
+            </Link>
+          </div>
         )}
       </header>
       {template && (

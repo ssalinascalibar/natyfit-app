@@ -55,6 +55,13 @@ const TrainingTemplatesPage = () => {
                       >
                         Editar
                       </Link>
+                      <Link
+                        to={`/trainer/training-plans/new?templateId=${encodeURIComponent(template.id)}`}
+                        className="btn btn-outline-light btn-sm"
+                        aria-label={`Crear planificación desde ${template.name}`}
+                      >
+                        Crear planificación
+                      </Link>
                     </div>
                   </td>
                 </tr>

@@ -19,11 +19,13 @@
   font-weight: 700;
 }
 
-.training-plan-builder-status {
+.training-plan-builder-status,
+.training-plan-builder-source {
   margin: 0;
   color: var(--color-text-secondary);
 }
 
-.training-plan-builder-status strong {
+.training-plan-builder-status strong,
+.training-plan-builder-source strong {
   color: var(--color-text);
 }

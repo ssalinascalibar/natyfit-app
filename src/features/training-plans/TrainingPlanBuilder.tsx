@@ -1,24 +1,45 @@
 import { useState } from 'react';
 import type { SubmitEvent } from 'react';
 import { Button, Card, Col, Form, Row } from 'react-bootstrap';
-import { Link, useNavigate, useParams } from 'react-router';
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router';
 import { useTrainingContext } from '../../context/TrainingContext';
 import type { TrainingDay } from '../../shared/models/training-day';
+import type { TrainingTemplate } from '../training-templates/models/training-template';
 import type { TrainingPlan } from './models/training-plan';
 import TrainingDaysEditor from './TrainingDaysEditor';
 import './TrainingPlanBuilder.css';
 
 interface TrainingPlanFormProps {
   plan?: TrainingPlan;
+  template?: TrainingTemplate;
 }
 
-const TrainingPlanForm = ({ plan }: TrainingPlanFormProps) => {
+const copyTrainingDays = (days: TrainingDay[]): TrainingDay[] => (
+  days.map(day => ({
+    ...day,
+    id: crypto.randomUUID(),
+    blocks: day.blocks.map(block => ({
+      ...block,
+      id: crypto.randomUUID(),
+      exercises: block.exercises.map(exercise => ({
+        ...exercise,
+        id: crypto.randomUUID(),
+      })),
+    })),
+  }))
+);
+
+const TrainingPlanForm = ({ plan, template }: TrainingPlanFormProps) => {
   const { athletes, setTrainingPlans } = useTrainingContext();
   const navigate = useNavigate();
-  const [name, setName] = useState(plan?.name ?? '');
+  const [name, setName] = useState(plan?.name ?? template?.name ?? '');
   const [athleteId, setAthleteId] = useState('');
-  const [description, setDescription] = useState(plan?.description ?? '');
-  const [days, setDays] = useState<TrainingDay[]>(plan?.days ?? []);
+  const [description, setDescription] = useState(plan?.description ?? template?.description ?? '');
+  const [days, setDays] = useState<TrainingDay[]>(() => {
+    if (template) return copyTrainingDays(template.days);
+
+    return plan?.days ?? [];
+  });
   const [hasSubmitted, setHasSubmitted] = useState(false);
   const trimmedName = name.trim();
   const associatedAthleteId = plan?.athleteId ?? athleteId;
@@ -81,6 +102,11 @@ const TrainingPlanForm = ({ plan }: TrainingPlanFormProps) => {
           {plan ? 'Editar planificación' : 'Nueva planificación'}
         </h1>
         <p className="training-plan-builder-status">Estado: <strong>Borrador</strong></p>
+        {template && (
+          <p className="training-plan-builder-source">
+            Creada a partir de la plantilla <strong>{template.name}</strong>.
+          </p>
+        )}
       </header>
 
       <Form data-bs-theme="dark" noValidate onSubmit={handleSubmit}>
@@ -173,9 +199,31 @@ const TrainingPlanForm = ({ plan }: TrainingPlanFormProps) => {
 
 const TrainingPlanBuilder = () => {
   const { planId } = useParams();
-  const { trainingPlans } = useTrainingContext();
+  const [searchParams] = useSearchParams();
+  const { trainingPlans, trainingTemplates } = useTrainingContext();
 
-  if (planId === undefined) return <TrainingPlanForm key="new" />;
+  if (planId === undefined) {
+    const templateId = searchParams.get('templateId');
+
+    if (templateId === null) return <TrainingPlanForm key="new" />;
+
+    const template = trainingTemplates.find(template => template.id === templateId);
+
+    if (!template) {
+      return (
+        <section className="training-plan-builder">
+          <header className="training-plan-builder-header">
+            <Link to="/trainer/training-templates" className="training-plan-builder-back">
+              Volver a plantillas
+            </Link>
+            <h1 className="training-plan-builder-title">Plantilla no encontrada</h1>
+          </header>
+        </section>
+      );
+    }
+
+    return <TrainingPlanForm key={`new-template-${template.id}`} template={template} />;
+  }
 
   const plan = trainingPlans.find(plan => plan.id === planId);
 
