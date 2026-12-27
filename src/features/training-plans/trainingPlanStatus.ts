@@ -1,6 +1,13 @@
 import type { Athlete } from '../athletes/models/athlete';
 import type { TrainingPlan, TrainingPlanStatus } from './models/training-plan';
 
+export const statusLabels: Record<TrainingPlanStatus, string> = {
+  draft: 'Borrador',
+  active: 'Activa',
+  paused: 'Pausada',
+  completed: 'Completada',
+};
+
 interface StatusAction {
   label: string;
   nextStatus: TrainingPlanStatus;

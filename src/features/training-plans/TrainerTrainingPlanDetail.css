@@ -1,0 +1,61 @@
+.trainer-training-plan-detail {
+  display: grid;
+  gap: 1.5rem;
+  overflow-wrap: anywhere;
+}
+
+.trainer-training-plan-back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--color-primary);
+  text-underline-offset: 0.2em;
+}
+
+.trainer-training-plan-back:hover {
+  color: var(--color-text);
+}
+
+.trainer-training-plan-back:focus-visible {
+  outline: 0.125rem solid var(--color-primary);
+  outline-offset: 0.125rem;
+}
+
+.trainer-training-plan-title {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.trainer-training-plan-description {
+  margin: 0.5rem 0 0;
+  color: var(--color-text-secondary);
+}
+
+.trainer-training-plan-data {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.5rem 1rem;
+  width: fit-content;
+  max-width: 100%;
+  margin: 1rem 0 0;
+}
+
+.trainer-training-plan-data dt {
+  color: var(--color-text-secondary);
+}
+
+.trainer-training-plan-data dd {
+  margin: 0;
+}
+
+.trainer-training-plan-days-title {
+  margin-bottom: 1rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.trainer-training-plan-days {
+  display: grid;
+  gap: 1rem;
+}

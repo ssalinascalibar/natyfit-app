@@ -10,6 +10,7 @@ import ExercisesPage from './features/exercises/ExercisesPage'
 import TrainerDashboard from './features/trainers/TrainerDashboard'
 import TrainingPlanBuilder from './features/training-plans/TrainingPlanBuilder'
 import TrainingPlanDetail from './features/training-plans/TrainingPlanDetail'
+import TrainerTrainingPlanDetail from './features/training-plans/TrainerTrainingPlanDetail'
 import TrainingPlansPage from './features/training-plans/TrainingPlansPage'
 import TrainingTemplateDetail from './features/training-templates/TrainingTemplateDetail'
 import TrainingTemplateBuilder from './features/training-templates/TrainingTemplateBuilder'
@@ -38,6 +39,7 @@ const App = () => {
             <Route path="training-templates/:templateId/edit" element={<TrainingTemplateBuilder />} />
             <Route path="training-plans" element={<TrainingPlansPage />} />
             <Route path="training-plans/new" element={<TrainingPlanBuilder />} />
+            <Route path="training-plans/:planId" element={<TrainerTrainingPlanDetail />} />
             <Route path="training-plans/:planId/edit" element={<TrainingPlanBuilder />} />
           </Route>
         </Routes>

@@ -3,15 +3,8 @@ import { Alert, Button, Table } from 'react-bootstrap';
 import { Link } from 'react-router';
 import { useTrainingContext } from '../../context/TrainingContext';
 import type { TrainingPlan, TrainingPlanStatus } from './models/training-plan';
-import { changeTrainingPlanStatus, getStatusChangeError, statusActions } from './trainingPlanStatus';
+import { changeTrainingPlanStatus, getStatusChangeError, statusActions, statusLabels } from './trainingPlanStatus';
 import './TrainingPlansPage.css';
-
-const statusLabels: Record<TrainingPlanStatus, string> = {
-  draft: 'Borrador',
-  active: 'Activa',
-  paused: 'Pausada',
-  completed: 'Completada',
-};
 
 const TrainingPlansPage = () => {
   const { athletes, trainingPlans, setTrainingPlans } = useTrainingContext();
@@ -78,6 +71,13 @@ const TrainingPlansPage = () => {
                   </td>
                   <td>
                     <div className="d-flex flex-wrap gap-2">
+                      <Link
+                        to={encodeURIComponent(plan.id)}
+                        className="btn btn-outline-light btn-sm"
+                        aria-label={`Ver detalle de ${plan.name}`}
+                      >
+                        Ver detalle
+                      </Link>
                       {plan.status === 'draft' && (
                         <Link
                           to={`${plan.id}/edit`}

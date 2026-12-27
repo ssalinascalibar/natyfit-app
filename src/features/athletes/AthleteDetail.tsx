@@ -1,6 +1,7 @@
-import { Card } from 'react-bootstrap';
+import { Card, Table } from 'react-bootstrap';
 import { Link, useParams } from 'react-router';
 import { useTrainingContext } from '../../context/TrainingContext';
+import { statusLabels } from '../training-plans/trainingPlanStatus';
 import './AthleteDetail.css';
 
 const AthleteDetail = () => {
@@ -10,6 +11,9 @@ const AthleteDetail = () => {
   const activePlan = athlete && trainingPlans.find(
     plan => plan.athleteId === athlete.id && plan.status === 'active',
   );
+  const athletePlans = trainingPlans
+    .filter(plan => plan.athleteId === athlete?.id)
+    .sort((first, second) => second.updatedAt.localeCompare(first.updatedAt));
   const phone = athlete?.phone?.trim();
 
   return (
@@ -61,6 +65,45 @@ const AthleteDetail = () => {
                 </>
               ) : (
                 <p className="athlete-detail-message">Sin planificación activa</p>
+              )}
+            </Card.Body>
+          </Card>
+          <Card as="section" className="athlete-detail-card" aria-labelledby="athlete-plans-title">
+            <Card.Body>
+              <Card.Title as="h2" id="athlete-plans-title">Planificaciones del deportista</Card.Title>
+              {athletePlans.length === 0 ? (
+                <p className="athlete-detail-message">Este deportista aún no tiene planificaciones registradas.</p>
+              ) : (
+                <Table responsive className="athlete-detail-plans" aria-labelledby="athlete-plans-title">
+                  <thead>
+                    <tr>
+                      <th scope="col">Nombre</th>
+                      <th scope="col">Cantidad de días</th>
+                      <th scope="col">Estado</th>
+                      <th scope="col">Última actualización</th>
+                      <th scope="col">Acciones</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {athletePlans.map(plan => (
+                      <tr key={plan.id}>
+                        <th scope="row">{plan.name}</th>
+                        <td>{plan.days.length}</td>
+                        <td>{statusLabels[plan.status]}</td>
+                        <td><time dateTime={plan.updatedAt}>{plan.updatedAt}</time></td>
+                        <td>
+                          <Link
+                            to={`/trainer/training-plans/${encodeURIComponent(plan.id)}`}
+                            className="btn btn-outline-light btn-sm"
+                            aria-label={`Ver detalle de ${plan.name}`}
+                          >
+                            Ver detalle
+                          </Link>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </Table>
               )}
             </Card.Body>
           </Card>
