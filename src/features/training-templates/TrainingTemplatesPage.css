@@ -1,5 +1,14 @@
+.training-templates-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
 .training-templates-title {
-  margin: 0 0 1.5rem;
+  margin: 0;
   font-size: 2rem;
   font-weight: 700;
 }

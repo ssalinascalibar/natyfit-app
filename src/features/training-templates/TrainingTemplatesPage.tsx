@@ -8,9 +8,14 @@ const TrainingTemplatesPage = () => {
 
   return (
     <section className="training-templates-page" aria-labelledby="training-templates-title">
-      <h1 id="training-templates-title" className="training-templates-title">
-        Plantillas de entrenamiento
-      </h1>
+      <header className="training-templates-header">
+        <h1 id="training-templates-title" className="training-templates-title">
+          Plantillas de entrenamiento
+        </h1>
+        <Link to="new" className="btn btn-outline-light">
+          Nueva plantilla
+        </Link>
+      </header>
       {trainingTemplates.length === 0 ? (
         <p className="training-templates-empty">No hay plantillas registradas.</p>
       ) : (

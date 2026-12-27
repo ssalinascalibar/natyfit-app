@@ -1,0 +1,26 @@
+.training-template-builder-header {
+  display: grid;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.training-template-builder-header h1 {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.training-template-builder-back {
+  justify-self: start;
+  color: var(--color-primary);
+}
+
+.training-template-builder-back:hover {
+  color: var(--color-text);
+}
+
+.training-template-builder :is(.form-control, .training-template-builder-back, .btn):focus-visible {
+  outline: 0.125rem solid var(--color-primary);
+  outline-offset: 0.125rem;
+  box-shadow: none;
+}
