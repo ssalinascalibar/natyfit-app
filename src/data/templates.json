@@ -1,0 +1,100 @@
+[
+  {
+    "id": "template-functional",
+    "trainerId": "1",
+    "name": "Entrenamiento funcional",
+    "description": "Sesión de cuerpo completo con ejercicios de peso corporal.",
+    "days": [
+      {
+        "id": "functional-day-1",
+        "name": "Cuerpo completo",
+        "blocks": [
+          {
+            "id": "functional-warm-up",
+            "name": "Calentamiento",
+            "exercises": [
+              { "id": "functional-arm-circles", "exerciseId": "7", "durationSeconds": 30 },
+              { "id": "functional-jumping-jacks", "exerciseId": "5", "durationSeconds": 30 }
+            ]
+          },
+          {
+            "id": "functional-circuit",
+            "name": "Circuito",
+            "rounds": 3,
+            "exercises": [
+              { "id": "functional-squat", "exerciseId": "6", "reps": 12 },
+              { "id": "functional-push-up", "exerciseId": "4", "reps": 8 },
+              { "id": "functional-glute-bridge", "exerciseId": "9", "reps": 12 }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "template-strength",
+    "trainerId": "1",
+    "name": "Entrenamiento de musculación",
+    "description": "Dos sesiones de fuerza, una para el tren inferior y otra para el superior.",
+    "days": [
+      {
+        "id": "strength-day-1",
+        "name": "Tren inferior",
+        "blocks": [
+          {
+            "id": "strength-lower-body",
+            "name": "Trabajo de piernas",
+            "exercises": [
+              { "id": "strength-squat", "exerciseId": "1", "sets": 3, "reps": 8, "restSeconds": 90 },
+              { "id": "strength-leg-curl", "exerciseId": "2", "sets": 3, "reps": 12, "restSeconds": 60 }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "strength-day-2",
+        "name": "Tren superior",
+        "blocks": [
+          {
+            "id": "strength-upper-body",
+            "name": "Empuje y tracción",
+            "exercises": [
+              { "id": "strength-bench-press", "exerciseId": "3", "sets": 3, "reps": 8, "restSeconds": 90 },
+              { "id": "strength-row", "exerciseId": "16", "sets": 3, "reps": 10, "restSeconds": 60 }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "template-cardio",
+    "trainerId": "1",
+    "name": "Entrenamiento cardiovascular",
+    "description": "Sesión con calentamiento suave e intervalos cortos de movimiento.",
+    "days": [
+      {
+        "id": "cardio-day-1",
+        "name": "Intervalos cardiovasculares",
+        "blocks": [
+          {
+            "id": "cardio-warm-up",
+            "name": "Calentamiento",
+            "exercises": [
+              { "id": "cardio-easy-pace", "exerciseId": "45", "durationSeconds": 300, "notes": "Mantén un ritmo suave." }
+            ]
+          },
+          {
+            "id": "cardio-intervals",
+            "name": "Intervalos",
+            "rounds": 3,
+            "exercises": [
+              { "id": "cardio-knee-raise", "exerciseId": "36", "durationSeconds": 30, "restSeconds": 30 },
+              { "id": "cardio-jumping-jacks", "exerciseId": "5", "durationSeconds": 30, "restSeconds": 30 }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]
