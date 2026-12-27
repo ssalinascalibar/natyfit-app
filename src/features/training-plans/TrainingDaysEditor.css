@@ -1,0 +1,72 @@
+.training-builder-card {
+  --bs-card-bg: var(--color-surface);
+  --bs-card-color: var(--color-text);
+  --bs-card-border-color: var(--color-border);
+  --bs-card-border-radius: 0.75rem;
+}
+
+.training-builder-card h2 {
+  margin-bottom: 1rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.training-builder-card :is(.form-control, .form-select) {
+  min-height: 2.75rem;
+  color: var(--color-text);
+  background-color: var(--color-background);
+  border-color: var(--color-border);
+}
+
+.training-days-editor {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.training-days-editor-header,
+.training-days-editor-blocks-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.training-days-editor-header h2,
+.training-days-editor-header h3 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.training-days-editor-empty {
+  margin: 0;
+  color: var(--color-text-secondary);
+}
+
+.training-days-editor .card-body > header {
+  margin-bottom: 0.75rem;
+}
+
+.training-days-editor .btn {
+  min-height: 2.75rem;
+}
+
+.training-days-editor-blocks {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.training-days-editor-blocks-header h4 {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+:is(.training-plan-builder, .training-days-editor) :is(.form-control, .form-select, .training-plan-builder-back, .btn):focus-visible {
+  outline: 0.125rem solid var(--color-primary);
+  outline-offset: 0.125rem;
+  box-shadow: none;
+}
