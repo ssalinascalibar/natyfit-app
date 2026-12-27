@@ -1,9 +1,11 @@
 import { useState } from 'react';
+import type { SubmitEvent } from 'react';
 import { Button, Card, Col, Form, Row } from 'react-bootstrap';
-import { Link } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 import { useTrainingContext } from '../../context/TrainingContext';
 import type { TrainingBlock } from '../../shared/models/training-block';
 import type { TrainingDay } from '../../shared/models/training-day';
+import type { TrainingPlan } from './models/training-plan';
 import { moveItem } from './moveItem';
 import type { MoveDirection } from './moveItem';
 import TrainingBlockEditor from './TrainingBlockEditor';
@@ -11,11 +13,45 @@ import type { TrainingBlockChanges } from './TrainingBlockEditor';
 import './TrainingPlanBuilder.css';
 
 const TrainingPlanBuilder = () => {
-  const { athletes } = useTrainingContext();
+  const { athletes, setTrainingPlans } = useTrainingContext();
+  const navigate = useNavigate();
   const [name, setName] = useState('');
   const [athleteId, setAthleteId] = useState('');
   const [description, setDescription] = useState('');
   const [days, setDays] = useState<TrainingDay[]>([]);
+  const [hasSubmitted, setHasSubmitted] = useState(false);
+  const trimmedName = name.trim();
+  const selectedAthlete = athleteId ? athletes.find(athlete => athlete.id === athleteId) : undefined;
+  const invalidName = hasSubmitted && !trimmedName;
+  const invalidAthlete = hasSubmitted && !selectedAthlete;
+
+  const handleSubmit = (event: SubmitEvent<HTMLFormElement>) => {
+    if (event.target !== event.currentTarget) return;
+
+    event.preventDefault();
+    setHasSubmitted(true);
+    if (!trimmedName || !selectedAthlete) return;
+
+    const today = new Date();
+    const year = today.getFullYear();
+    const month = String(today.getMonth() + 1).padStart(2, '0');
+    const day = String(today.getDate()).padStart(2, '0');
+    const date = `${year}-${month}-${day}`;
+    const draft: TrainingPlan = {
+      id: crypto.randomUUID(),
+      trainerId: selectedAthlete.trainerId,
+      athleteId: selectedAthlete.id,
+      name: trimmedName,
+      description,
+      status: 'draft',
+      days,
+      createdAt: date,
+      updatedAt: date,
+    };
+
+    setTrainingPlans(previousPlans => [...previousPlans, draft]);
+    void navigate('/trainer/training-plans');
+  };
 
   const addDay = () => {
     const day: TrainingDay = { id: crypto.randomUUID(), name: '', blocks: [] };
@@ -76,7 +112,7 @@ const TrainingPlanBuilder = () => {
         <p className="training-plan-builder-status">Estado: <strong>Borrador</strong></p>
       </header>
 
-      <Form data-bs-theme="dark" onSubmit={event => event.preventDefault()}>
+      <Form data-bs-theme="dark" noValidate onSubmit={handleSubmit}>
         <Card as="section" className="training-plan-builder-card" aria-labelledby="training-plan-general-title">
           <Card.Body>
             <Card.Title as="h2" id="training-plan-general-title">Información general</Card.Title>
@@ -84,13 +120,34 @@ const TrainingPlanBuilder = () => {
               <Col xs={12} md={6}>
                 <Form.Group controlId="training-plan-builder-name">
                   <Form.Label>Nombre de la planificación</Form.Label>
-                  <Form.Control name="name" value={name} onChange={event => setName(event.target.value)} />
+                  <Form.Control
+                    name="name"
+                    value={name}
+                    onChange={event => setName(event.target.value)}
+                    required
+                    isInvalid={invalidName}
+                    aria-invalid={invalidName}
+                    aria-describedby={invalidName ? 'training-plan-builder-name-error' : undefined}
+                  />
+                  {invalidName && (
+                    <Form.Control.Feedback type="invalid" id="training-plan-builder-name-error" role="alert">
+                      Ingresa el nombre de la planificación.
+                    </Form.Control.Feedback>
+                  )}
                 </Form.Group>
               </Col>
               <Col xs={12} md={6}>
                 <Form.Group controlId="training-plan-builder-athlete">
                   <Form.Label>Deportista</Form.Label>
-                  <Form.Select name="athleteId" value={athleteId} onChange={event => setAthleteId(event.target.value)}>
+                  <Form.Select
+                    name="athleteId"
+                    value={athleteId}
+                    onChange={event => setAthleteId(event.target.value)}
+                    required
+                    isInvalid={invalidAthlete}
+                    aria-invalid={invalidAthlete}
+                    aria-describedby={invalidAthlete ? 'training-plan-builder-athlete-error' : undefined}
+                  >
                     <option value="">
                       {athletes.length === 0 ? 'No hay deportistas registrados' : 'Selecciona un deportista'}
                     </option>
@@ -100,6 +157,11 @@ const TrainingPlanBuilder = () => {
                       </option>
                     ))}
                   </Form.Select>
+                  {invalidAthlete && (
+                    <Form.Control.Feedback type="invalid" id="training-plan-builder-athlete-error" role="alert">
+                      {athleteId ? 'El deportista seleccionado ya no está disponible.' : 'Selecciona un deportista.'}
+                    </Form.Control.Feedback>
+                  )}
                 </Form.Group>
               </Col>
               <Col xs={12}>
@@ -199,6 +261,9 @@ const TrainingPlanBuilder = () => {
             </Card>
           ))}
         </section>
+        <Button type="submit" variant="outline-light" className="mt-3">
+          Guardar borrador
+        </Button>
       </Form>
     </section>
   );

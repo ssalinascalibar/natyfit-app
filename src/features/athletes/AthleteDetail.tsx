@@ -1,15 +1,11 @@
 import { Card } from 'react-bootstrap';
 import { Link, useParams } from 'react-router';
 import { useTrainingContext } from '../../context/TrainingContext';
-import trainingPlansData from '../../data/training-plans.json';
-import type { TrainingPlan } from '../training-plans/models/training-plan';
 import './AthleteDetail.css';
-
-const trainingPlans = trainingPlansData as TrainingPlan[];
 
 const AthleteDetail = () => {
   const { athleteId } = useParams();
-  const { athletes } = useTrainingContext();
+  const { athletes, trainingPlans } = useTrainingContext();
   const athlete = athletes.find(athlete => athlete.id === athleteId);
   const activePlan = athlete && trainingPlans.find(
     plan => plan.athleteId === athlete.id && plan.status === 'active',
