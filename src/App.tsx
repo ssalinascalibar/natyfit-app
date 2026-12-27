@@ -35,6 +35,7 @@ const App = () => {
             <Route path="training-templates" element={<TrainingTemplatesPage />} />
             <Route path="training-templates/new" element={<TrainingTemplateBuilder />} />
             <Route path="training-templates/:templateId" element={<TrainingTemplateDetail />} />
+            <Route path="training-templates/:templateId/edit" element={<TrainingTemplateBuilder />} />
             <Route path="training-plans" element={<TrainingPlansPage />} />
             <Route path="training-plans/new" element={<TrainingPlanBuilder />} />
             <Route path="training-plans/:planId/edit" element={<TrainingPlanBuilder />} />

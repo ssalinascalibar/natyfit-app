@@ -40,13 +40,22 @@ const TrainingTemplatesPage = () => {
                   <td>{template.days.length}</td>
                   <td>{exerciseCount}</td>
                   <td>
-                    <Link
-                      to={encodeURIComponent(template.id)}
-                      className="btn btn-outline-light btn-sm"
-                      aria-label={`Ver detalle de ${template.name}`}
-                    >
-                      Ver detalle
-                    </Link>
+                    <div className="d-flex flex-wrap gap-2">
+                      <Link
+                        to={encodeURIComponent(template.id)}
+                        className="btn btn-outline-light btn-sm"
+                        aria-label={`Ver detalle de ${template.name}`}
+                      >
+                        Ver detalle
+                      </Link>
+                      <Link
+                        to={`${encodeURIComponent(template.id)}/edit`}
+                        className="btn btn-outline-light btn-sm"
+                        aria-label={`Editar ${template.name}`}
+                      >
+                        Editar
+                      </Link>
+                    </div>
                   </td>
                 </tr>
               );

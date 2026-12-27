@@ -20,6 +20,11 @@ const TrainingTemplateDetail = () => {
         {template?.description.trim() && (
           <p className="training-template-description">{template.description}</p>
         )}
+        {template && (
+          <Link to="edit" className="btn btn-outline-light mt-3">
+            Editar plantilla
+          </Link>
+        )}
       </header>
       {template && (
         <section aria-labelledby="training-template-days-title">
