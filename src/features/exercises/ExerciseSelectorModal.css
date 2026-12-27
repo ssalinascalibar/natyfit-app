@@ -3,6 +3,7 @@
   --bs-modal-color: var(--color-text);
   --bs-modal-border-color: var(--color-border);
   --bs-modal-header-border-color: var(--color-border);
+  --bs-modal-footer-border-color: var(--color-border);
 }
 
 .exercise-selector-modal :is(.form-control, .form-select) {
@@ -12,7 +13,7 @@
   border-color: var(--color-border);
 }
 
-.exercise-selector-modal .btn {
+.exercise-selector-modal .modal-body .btn {
   --bs-btn-border-color: var(--color-border);
   --bs-btn-hover-bg: var(--color-primary);
   --bs-btn-hover-border-color: var(--color-primary);

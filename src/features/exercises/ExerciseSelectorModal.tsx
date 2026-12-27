@@ -5,10 +5,11 @@ import './ExerciseSelectorModal.css';
 
 interface ExerciseSelectorModalProps {
   onSelect: (exerciseId: string) => void;
+  onCreate: () => void;
   onClose: () => void;
 }
 
-const ExerciseSelectorModal = ({ onSelect, onClose }: ExerciseSelectorModalProps) => {
+const ExerciseSelectorModal = ({ onSelect, onCreate, onClose }: ExerciseSelectorModalProps) => {
   const { exercises } = useTrainingContext();
   const [search, setSearch] = useState('');
   const [muscleGroup, setMuscleGroup] = useState('');
@@ -78,6 +79,11 @@ const ExerciseSelectorModal = ({ onSelect, onClose }: ExerciseSelectorModalProps
           </ul>
         )}
       </Modal.Body>
+      <Modal.Footer>
+        <Button type="button" className="exercise-form-primary" onClick={onCreate}>
+          Crear nuevo ejercicio
+        </Button>
+      </Modal.Footer>
     </Modal>
   );
 };

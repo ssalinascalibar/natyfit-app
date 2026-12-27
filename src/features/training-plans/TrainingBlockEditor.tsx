@@ -3,6 +3,7 @@ import { Button, Col, Form, Row } from 'react-bootstrap';
 import { useTrainingContext } from '../../context/TrainingContext';
 import type { TrainingBlock } from '../../shared/models/training-block';
 import type { TrainingExercise } from '../../shared/models/training-exercise';
+import ExerciseFormModal from '../exercises/ExerciseFormModal';
 import ExerciseSelectorModal from '../exercises/ExerciseSelectorModal';
 import TrainingExerciseEditor from './TrainingExerciseEditor';
 import type { TrainingExerciseChanges } from './TrainingExerciseEditor';
@@ -21,13 +22,13 @@ interface TrainingBlockEditorProps {
 
 const TrainingBlockEditor = ({ block, position, onChange, onRemove }: TrainingBlockEditorProps) => {
   const { exercises } = useTrainingContext();
-  const [showSelector, setShowSelector] = useState(false);
+  const [exerciseModal, setExerciseModal] = useState<'selector' | 'create' | null>(null);
   const fieldId = `training-block-${block.id}`;
 
   const addExercise = (exerciseId: string) => {
     const assignment: TrainingExercise = { id: crypto.randomUUID(), exerciseId };
     onChange({ exercises: [...block.exercises, assignment] });
-    setShowSelector(false);
+    setExerciseModal(null);
   };
 
   const removeExercise = (assignmentId: string) => {
@@ -120,7 +121,7 @@ const TrainingBlockEditor = ({ block, position, onChange, onRemove }: TrainingBl
       <section className="mt-3">
         <header className="training-block-editor-header">
           <h6 className="mb-0">Ejercicios</h6>
-          <Button type="button" variant="outline-light" onClick={() => setShowSelector(true)}>
+          <Button type="button" variant="outline-light" onClick={() => setExerciseModal('selector')}>
             Agregar ejercicio
           </Button>
         </header>
@@ -137,8 +138,18 @@ const TrainingBlockEditor = ({ block, position, onChange, onRemove }: TrainingBl
           ))}
         </ul>
       </section>
-      {showSelector && (
-        <ExerciseSelectorModal onSelect={addExercise} onClose={() => setShowSelector(false)} />
+      {exerciseModal === 'selector' && (
+        <ExerciseSelectorModal
+          onSelect={addExercise}
+          onCreate={() => setExerciseModal('create')}
+          onClose={() => setExerciseModal(null)}
+        />
+      )}
+      {exerciseModal === 'create' && (
+        <ExerciseFormModal
+          onSaved={exercise => addExercise(exercise.id)}
+          onClose={() => setExerciseModal('selector')}
+        />
       )}
     </section>
   );

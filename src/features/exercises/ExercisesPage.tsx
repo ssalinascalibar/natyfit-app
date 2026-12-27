@@ -30,13 +30,13 @@ const ExercisesPage = () => {
     setStatus('all');
   };
 
-  const handleExerciseSaved = (savedMuscleGroup: string | undefined) => {
+  const handleExerciseSaved = (savedExercise: Exercise) => {
     const editedExercise = exerciseForm?.exercise;
 
     if (!editedExercise) {
       clearFilters();
     } else if (
-      muscleGroup !== '' && savedMuscleGroup !== muscleGroup &&
+      muscleGroup !== '' && savedExercise.muscleGroup !== muscleGroup &&
       !exercises.some(exercise => exercise.id !== editedExercise.id && exercise.muscleGroup?.trim() === muscleGroup)
     ) {
       setMuscleGroup('');

@@ -9,7 +9,7 @@ import './ExerciseFormModal.css';
 interface ExerciseFormModalProps {
   exercise?: Exercise;
   onClose: () => void;
-  onSaved: (savedMuscleGroup: string | undefined) => void;
+  onSaved: (savedExercise: Exercise) => void;
 }
 
 const ExerciseFormModal = ({ exercise, onClose, onSaved }: ExerciseFormModalProps) => {
@@ -24,6 +24,7 @@ const ExerciseFormModal = ({ exercise, onClose, onSaved }: ExerciseFormModalProp
 
   const handleSubmit = (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
+    event.stopPropagation();
 
     const trimmedName = name.trim();
     const normalizedName = trimmedName.toLowerCase();
@@ -42,7 +43,9 @@ const ExerciseFormModal = ({ exercise, onClose, onSaved }: ExerciseFormModalProp
 
     if (invalidGroup) return;
 
-    const exerciseDetails = {
+    const savedExercise: Exercise = {
+      ...exercise,
+      id: exercise?.id ?? crypto.randomUUID(),
       name: trimmedName,
       muscleGroup: muscleGroup || undefined,
       description: description.trim() || undefined,
@@ -52,14 +55,13 @@ const ExerciseFormModal = ({ exercise, onClose, onSaved }: ExerciseFormModalProp
 
     if (exercise) {
       setExercises(previousExercises => previousExercises.map(existing => (
-        existing.id === exercise.id ? { ...existing, ...exerciseDetails } : existing
+        existing.id === exercise.id ? savedExercise : existing
       )));
     } else {
-      const newExercise: Exercise = { id: crypto.randomUUID(), ...exerciseDetails };
-      setExercises(previousExercises => [...previousExercises, newExercise]);
+      setExercises(previousExercises => [...previousExercises, savedExercise]);
     }
 
-    onSaved(exerciseDetails.muscleGroup);
+    onSaved(savedExercise);
   };
 
   return (
