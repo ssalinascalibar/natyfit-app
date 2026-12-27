@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { SubmitEvent } from 'react';
 import { Button, Card, Col, Form, Row } from 'react-bootstrap';
-import { Link, useNavigate } from 'react-router';
+import { Link, useNavigate, useParams } from 'react-router';
 import { useTrainingContext } from '../../context/TrainingContext';
 import type { TrainingBlock } from '../../shared/models/training-block';
 import type { TrainingDay } from '../../shared/models/training-day';
@@ -12,16 +12,23 @@ import TrainingBlockEditor from './TrainingBlockEditor';
 import type { TrainingBlockChanges } from './TrainingBlockEditor';
 import './TrainingPlanBuilder.css';
 
-const TrainingPlanBuilder = () => {
+interface TrainingPlanFormProps {
+  plan?: TrainingPlan;
+}
+
+const TrainingPlanForm = ({ plan }: TrainingPlanFormProps) => {
   const { athletes, setTrainingPlans } = useTrainingContext();
   const navigate = useNavigate();
-  const [name, setName] = useState('');
+  const [name, setName] = useState(plan?.name ?? '');
   const [athleteId, setAthleteId] = useState('');
-  const [description, setDescription] = useState('');
-  const [days, setDays] = useState<TrainingDay[]>([]);
+  const [description, setDescription] = useState(plan?.description ?? '');
+  const [days, setDays] = useState<TrainingDay[]>(plan?.days ?? []);
   const [hasSubmitted, setHasSubmitted] = useState(false);
   const trimmedName = name.trim();
-  const selectedAthlete = athleteId ? athletes.find(athlete => athlete.id === athleteId) : undefined;
+  const associatedAthleteId = plan?.athleteId ?? athleteId;
+  const selectedAthlete = associatedAthleteId
+    ? athletes.find(athlete => athlete.id === associatedAthleteId)
+    : undefined;
   const invalidName = hasSubmitted && !trimmedName;
   const invalidAthlete = hasSubmitted && !selectedAthlete;
 
@@ -30,26 +37,41 @@ const TrainingPlanBuilder = () => {
 
     event.preventDefault();
     setHasSubmitted(true);
-    if (!trimmedName || !selectedAthlete) return;
+    if (!trimmedName) return;
 
     const today = new Date();
     const year = today.getFullYear();
     const month = String(today.getMonth() + 1).padStart(2, '0');
     const day = String(today.getDate()).padStart(2, '0');
     const date = `${year}-${month}-${day}`;
-    const draft: TrainingPlan = {
-      id: crypto.randomUUID(),
-      trainerId: selectedAthlete.trainerId,
-      athleteId: selectedAthlete.id,
+    const changes = {
       name: trimmedName,
       description,
-      status: 'draft',
       days,
-      createdAt: date,
       updatedAt: date,
     };
 
-    setTrainingPlans(previousPlans => [...previousPlans, draft]);
+    if (plan) {
+      setTrainingPlans(previousPlans => previousPlans.map(existingPlan => (
+        existingPlan.id === plan.id && existingPlan.status === 'draft'
+          ? { ...existingPlan, ...changes }
+          : existingPlan
+      )));
+    } else {
+      if (!selectedAthlete) return;
+
+      const draft: TrainingPlan = {
+        ...changes,
+        id: crypto.randomUUID(),
+        trainerId: selectedAthlete.trainerId,
+        athleteId: selectedAthlete.id,
+        status: 'draft',
+        createdAt: date,
+      };
+
+      setTrainingPlans(previousPlans => [...previousPlans, draft]);
+    }
+
     void navigate('/trainer/training-plans');
   };
 
@@ -108,7 +130,9 @@ const TrainingPlanBuilder = () => {
         <Link to="/trainer/training-plans" className="training-plan-builder-back">
           Volver a planificaciones
         </Link>
-        <h1 className="training-plan-builder-title">Nueva planificación</h1>
+        <h1 className="training-plan-builder-title">
+          {plan ? 'Editar planificación' : 'Nueva planificación'}
+        </h1>
         <p className="training-plan-builder-status">Estado: <strong>Borrador</strong></p>
       </header>
 
@@ -139,28 +163,39 @@ const TrainingPlanBuilder = () => {
               <Col xs={12} md={6}>
                 <Form.Group controlId="training-plan-builder-athlete">
                   <Form.Label>Deportista</Form.Label>
-                  <Form.Select
-                    name="athleteId"
-                    value={athleteId}
-                    onChange={event => setAthleteId(event.target.value)}
-                    required
-                    isInvalid={invalidAthlete}
-                    aria-invalid={invalidAthlete}
-                    aria-describedby={invalidAthlete ? 'training-plan-builder-athlete-error' : undefined}
-                  >
-                    <option value="">
-                      {athletes.length === 0 ? 'No hay deportistas registrados' : 'Selecciona un deportista'}
-                    </option>
-                    {athletes.map(athlete => (
-                      <option key={athlete.id} value={athlete.id}>
-                        {`${athlete.firstName} ${athlete.lastName}${athlete.isActive ? '' : ' (Inactivo)'}`}
-                      </option>
-                    ))}
-                  </Form.Select>
-                  {invalidAthlete && (
-                    <Form.Control.Feedback type="invalid" id="training-plan-builder-athlete-error" role="alert">
-                      {athleteId ? 'El deportista seleccionado ya no está disponible.' : 'Selecciona un deportista.'}
-                    </Form.Control.Feedback>
+                  {plan ? (
+                    <Form.Control
+                      value={selectedAthlete
+                        ? `${selectedAthlete.firstName} ${selectedAthlete.lastName}`
+                        : 'Deportista no encontrado'}
+                      readOnly
+                    />
+                  ) : (
+                    <>
+                      <Form.Select
+                        name="athleteId"
+                        value={athleteId}
+                        onChange={event => setAthleteId(event.target.value)}
+                        required
+                        isInvalid={invalidAthlete}
+                        aria-invalid={invalidAthlete}
+                        aria-describedby={invalidAthlete ? 'training-plan-builder-athlete-error' : undefined}
+                      >
+                        <option value="">
+                          {athletes.length === 0 ? 'No hay deportistas registrados' : 'Selecciona un deportista'}
+                        </option>
+                        {athletes.map(athlete => (
+                          <option key={athlete.id} value={athlete.id}>
+                            {`${athlete.firstName} ${athlete.lastName}${athlete.isActive ? '' : ' (Inactivo)'}`}
+                          </option>
+                        ))}
+                      </Form.Select>
+                      {invalidAthlete && (
+                        <Form.Control.Feedback type="invalid" id="training-plan-builder-athlete-error" role="alert">
+                          {athleteId ? 'El deportista seleccionado ya no está disponible.' : 'Selecciona un deportista.'}
+                        </Form.Control.Feedback>
+                      )}
+                    </>
                   )}
                 </Form.Group>
               </Col>
@@ -262,11 +297,36 @@ const TrainingPlanBuilder = () => {
           ))}
         </section>
         <Button type="submit" variant="outline-light" className="mt-3">
-          Guardar borrador
+          {plan ? 'Guardar cambios' : 'Guardar borrador'}
         </Button>
       </Form>
     </section>
   );
+};
+
+const TrainingPlanBuilder = () => {
+  const { planId } = useParams();
+  const { trainingPlans } = useTrainingContext();
+
+  if (planId === undefined) return <TrainingPlanForm key="new" />;
+
+  const plan = trainingPlans.find(plan => plan.id === planId);
+
+  if (plan?.status !== 'draft') {
+    return (
+      <section className="training-plan-builder">
+        <header className="training-plan-builder-header">
+          <Link to="/trainer/training-plans" className="training-plan-builder-back">
+            Volver a planificaciones
+          </Link>
+          <h1 className="training-plan-builder-title">Editar planificación</h1>
+        </header>
+        <p>{plan ? 'Solo se pueden editar planificaciones en borrador.' : 'Planificación no encontrada.'}</p>
+      </section>
+    );
+  }
+
+  return <TrainingPlanForm key={`edit-${plan.id}`} plan={plan} />;
 };
 
 export default TrainingPlanBuilder;

@@ -34,6 +34,7 @@ const TrainingPlansPage = () => {
               <th scope="col">Deportista</th>
               <th scope="col">Cantidad de días</th>
               <th scope="col">Estado</th>
+              <th scope="col">Acciones</th>
             </tr>
           </thead>
           <tbody>
@@ -48,6 +49,17 @@ const TrainingPlansPage = () => {
                   <td>{plan.days.length}</td>
                   <td className={plan.status === 'active' ? 'training-plans-page-active' : undefined}>
                     {statusLabels[plan.status]}
+                  </td>
+                  <td>
+                    {plan.status === 'draft' && (
+                      <Link
+                        to={`${plan.id}/edit`}
+                        className="btn btn-outline-light btn-sm"
+                        aria-label={`Editar ${plan.name}`}
+                      >
+                        Editar
+                      </Link>
+                    )}
                   </td>
                 </tr>
               );
