@@ -18,3 +18,19 @@
   font-size: 1rem;
   font-weight: 700;
 }
+
+.training-block-editor-exercise {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-block: 0.75rem;
+  border-top: 0.0625rem solid var(--color-border);
+  overflow-wrap: anywhere;
+}
+
+.training-block-editor-exercise small {
+  display: block;
+  color: var(--color-text-secondary);
+}

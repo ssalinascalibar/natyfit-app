@@ -1,8 +1,14 @@
+import { useState } from 'react';
 import { Button, Col, Form, Row } from 'react-bootstrap';
+import { useTrainingContext } from '../../context/TrainingContext';
 import type { TrainingBlock } from '../../shared/models/training-block';
+import type { TrainingExercise } from '../../shared/models/training-exercise';
+import ExerciseSelectorModal from '../exercises/ExerciseSelectorModal';
 import './TrainingBlockEditor.css';
 
-export type TrainingBlockChanges = Partial<Pick<TrainingBlock, 'name' | 'instructions' | 'rounds' | 'durationSeconds'>>;
+export type TrainingBlockChanges = Partial<Pick<
+  TrainingBlock, 'name' | 'instructions' | 'rounds' | 'durationSeconds' | 'exercises'
+>>;
 
 interface TrainingBlockEditorProps {
   block: TrainingBlock;
@@ -12,7 +18,19 @@ interface TrainingBlockEditorProps {
 }
 
 const TrainingBlockEditor = ({ block, position, onChange, onRemove }: TrainingBlockEditorProps) => {
+  const { exercises } = useTrainingContext();
+  const [showSelector, setShowSelector] = useState(false);
   const fieldId = `training-block-${block.id}`;
+
+  const addExercise = (exerciseId: string) => {
+    const assignment: TrainingExercise = { id: crypto.randomUUID(), exerciseId };
+    onChange({ exercises: [...block.exercises, assignment] });
+    setShowSelector(false);
+  };
+
+  const removeExercise = (assignmentId: string) => {
+    onChange({ exercises: block.exercises.filter(assignment => assignment.id !== assignmentId) });
+  };
 
   const updateBlockNumber = (
     field: 'rounds' | 'durationSeconds',
@@ -89,6 +107,41 @@ const TrainingBlockEditor = ({ block, position, onChange, onRemove }: TrainingBl
           </Form.Group>
         </Col>
       </Row>
+      <section className="mt-3">
+        <header className="training-block-editor-header">
+          <h6 className="mb-0">Ejercicios</h6>
+          <Button type="button" variant="outline-light" onClick={() => setShowSelector(true)}>
+            Agregar ejercicio
+          </Button>
+        </header>
+        <ul className="list-unstyled mb-0">
+          {block.exercises.map((assignment, index) => {
+            const exercise = exercises.find(item => item.id === assignment.exerciseId);
+            const name = exercise?.name ?? 'Ejercicio no encontrado';
+
+            return (
+              <li key={assignment.id} className="training-block-editor-exercise">
+                <span>
+                  <strong>{name}</strong>
+                  {exercise && !exercise.isActive && ' (Inactivo)'}
+                  {exercise && <small>{exercise.muscleGroup || 'Sin grupo muscular'}</small>}
+                </span>
+                <Button
+                  type="button"
+                  variant="outline-light"
+                  aria-label={`Eliminar ejercicio ${index + 1}: ${name}`}
+                  onClick={() => removeExercise(assignment.id)}
+                >
+                  Eliminar
+                </Button>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+      {showSelector && (
+        <ExerciseSelectorModal onSelect={addExercise} onClose={() => setShowSelector(false)} />
+      )}
     </section>
   );
 };

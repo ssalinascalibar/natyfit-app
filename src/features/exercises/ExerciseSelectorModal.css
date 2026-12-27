@@ -1,0 +1,27 @@
+.exercise-selector-modal {
+  --bs-modal-bg: var(--color-surface);
+  --bs-modal-color: var(--color-text);
+  --bs-modal-border-color: var(--color-border);
+  --bs-modal-header-border-color: var(--color-border);
+}
+
+.exercise-selector-modal :is(.form-control, .form-select) {
+  min-height: 2.75rem;
+  background-color: var(--color-background);
+  color: var(--color-text);
+  border-color: var(--color-border);
+}
+
+.exercise-selector-modal .btn {
+  --bs-btn-border-color: var(--color-border);
+  --bs-btn-hover-bg: var(--color-primary);
+  --bs-btn-hover-border-color: var(--color-primary);
+
+  overflow-wrap: anywhere;
+}
+
+.exercise-selector-modal :is(.form-control, .form-select, .btn, .btn-close):focus-visible {
+  outline: 0.125rem solid var(--color-primary);
+  outline-offset: 0.125rem;
+  box-shadow: none;
+}
