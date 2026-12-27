@@ -1,7 +1,9 @@
-import { Table } from 'react-bootstrap';
+import { useState } from 'react';
+import { Alert, Button, Table } from 'react-bootstrap';
 import { Link } from 'react-router';
 import { useTrainingContext } from '../../context/TrainingContext';
-import type { TrainingPlanStatus } from './models/training-plan';
+import type { TrainingPlan, TrainingPlanStatus } from './models/training-plan';
+import { changeTrainingPlanStatus, getStatusChangeError, statusActions } from './trainingPlanStatus';
 import './TrainingPlansPage.css';
 
 const statusLabels: Record<TrainingPlanStatus, string> = {
@@ -12,7 +14,31 @@ const statusLabels: Record<TrainingPlanStatus, string> = {
 };
 
 const TrainingPlansPage = () => {
-  const { athletes, trainingPlans } = useTrainingContext();
+  const { athletes, trainingPlans, setTrainingPlans } = useTrainingContext();
+  const [error, setError] = useState<{ planId: string; message: string } | null>(null);
+
+  const handleStatusChange = (plan: TrainingPlan, nextStatus: TrainingPlanStatus) => {
+    const message = getStatusChangeError(trainingPlans, athletes, plan.id, nextStatus);
+    if (message) {
+      setError({ planId: plan.id, message });
+      return;
+    }
+
+    if (nextStatus === 'completed') {
+      const confirmed = window.confirm(`¿Completar «${plan.name}»? Esta acción es definitiva.`);
+      if (!confirmed) return;
+    }
+
+    const today = new Date();
+    const month = String(today.getMonth() + 1).padStart(2, '0');
+    const day = String(today.getDate()).padStart(2, '0');
+    const updatedAt = `${today.getFullYear()}-${month}-${day}`;
+
+    setError(null);
+    setTrainingPlans(previousPlans => (
+      changeTrainingPlanStatus(previousPlans, athletes, plan.id, nextStatus, updatedAt)
+    ));
+  };
 
   return (
     <section className="training-plans-page">
@@ -51,14 +77,33 @@ const TrainingPlansPage = () => {
                     {statusLabels[plan.status]}
                   </td>
                   <td>
-                    {plan.status === 'draft' && (
-                      <Link
-                        to={`${plan.id}/edit`}
-                        className="btn btn-outline-light btn-sm"
-                        aria-label={`Editar ${plan.name}`}
-                      >
-                        Editar
-                      </Link>
+                    <div className="d-flex flex-wrap gap-2">
+                      {plan.status === 'draft' && (
+                        <Link
+                          to={`${plan.id}/edit`}
+                          className="btn btn-outline-light btn-sm"
+                          aria-label={`Editar ${plan.name}`}
+                        >
+                          Editar
+                        </Link>
+                      )}
+                      {statusActions[plan.status].map(action => (
+                        <Button
+                          key={action.nextStatus}
+                          type="button"
+                          variant="outline-light"
+                          size="sm"
+                          aria-label={`${action.label} ${plan.name}`}
+                          onClick={() => handleStatusChange(plan, action.nextStatus)}
+                        >
+                          {action.label}
+                        </Button>
+                      ))}
+                    </div>
+                    {error?.planId === plan.id && (
+                      <Alert variant="warning" className="mt-2 mb-0 p-2">
+                        {error.message}
+                      </Alert>
                     )}
                   </td>
                 </tr>
